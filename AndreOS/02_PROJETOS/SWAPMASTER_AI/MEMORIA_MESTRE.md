@@ -494,3 +494,13 @@ Next: confirm CI on latest commit; fix failures if any. Then implement explicit 
 - Earlier increment: assess_transformed_mounting_geometry applies explicit rigid transform, verifies frames/IDs/tolerance and evidence; push 46470916466 and PR 46470932894 both green, 4/4.
 - PR #1 permanece Draft, aberta e unmerged; repo público e develop ativo.
 - Next: build multi-component placement/collision screening (engine+gearbox+auxiliaries) with explicitly supplied transforms and separate evidence/review gates; then vehicle installation model, scan calibration/import, CAD kernel, viewer, exports and UI. Current product still lacks UI, OEM catalogue, CAD, viewer, manufacturing outputs, structural analysis and installer.
+
+## Checkpoint 2026-11-30 — screening pairwise de interferência de componentes
+
+- SwapMaster-AI develop HEAD: c4c39ea98d26f9cd9ed2ee4c7374052130d5cdf4.
+- Novo domain/collision.py: PlacedComponent com envelope e transform explícita; calcula transformed AABB e distância euclidiana entre caixas no frame comum. Distinguishes interference, insufficient clearance, frame mismatch, missing data, review required e preliminary clear.
+- AABB é conservador e pode dar falsos positivos; não é mesh collision, dinâmica, thermal growth, service access, structural analysis ou safety. Confirmed envelope+transform evidence required for preliminary clear.
+- 6 testes e exports/docs. Ruff import ordering corrigido.
+- CI push 46472577304 e PR 46472589615 SUCCESS, 4/4 jobs Windows/Linux × Python 3.11/3.12; tests, Ruff, mypy aprovados.
+- PR #1 continua Draft, aberta e unmerged; repo público e develop ativo.
+- Next: consolidar o placement de engine+gearbox+auxiliaries com volume do veículo e checks de colisão/clearance; depois datum/scan import e calibration, CAD kernel, viewer, exports e UI. Não há OEM data catalogue, UI, CAD, viewer, manufacturing outputs, structural validation ou installer.
