@@ -483,3 +483,14 @@ Next: confirm CI on latest commit; fix failures if any. Then implement explicit 
 - Push CI run 46470916466 SUCCESS; PR CI run 46470932894 SUCCESS. Quatro jobs Windows/Linux × Python 3.11/3.12 passaram tests, Ruff e mypy.
 - PR #1 permanece Draft, aberta e unmerged; repo público; develop ativo.
 - Próximo: modelar instalação/posicionamento do powertrain no compartimento (envelopes + transform explicitamente fornecida, clearance/collision screening preliminar), antes de scan import e CAD kernel. Ainda não há UI, viewer, CAD, exports, catálogo OEM real, análise estrutural ou instalador.
+
+## Checkpoint 2026-11-30 — screening de placement e clearance de volumes 3D
+
+- SwapMaster-AI develop HEAD: eb669c690fbd00d24493526a5286bd83b82562cb.
+- Novo domain/placement.py: PackagingVolume com bounds min/max e frame explícitos; transform supplied into volume frame; centered Envelope3D; calcula conservative AABB com abs(R) × half dimensions; reporta bounds e seis clearances.
+- Estados distintos: insufficient data, frame mismatch, outside volume, clearance insufficient, match_requires_review, preliminary_fit. Evidência confirmada em envelope/transform/volume necessária para preliminary fit; otherwise review required. Não infer placement, não valida colisões entre componentes, acessibilidade, dinâmica, structural/safety.
+- 6 testes, exports, docs. Ruff import ordering corrigido; package exports agora ordenados.
+- Push CI run 46471794712 SUCCESS; PR CI run 46471802958 SUCCESS, 4/4 jobs Windows/Linux × Python 3.11/3.12; tests, Ruff, mypy passed.
+- Earlier increment: assess_transformed_mounting_geometry applies explicit rigid transform, verifies frames/IDs/tolerance and evidence; push 46470916466 and PR 46470932894 both green, 4/4.
+- PR #1 permanece Draft, aberta e unmerged; repo público e develop ativo.
+- Next: build multi-component placement/collision screening (engine+gearbox+auxiliaries) with explicitly supplied transforms and separate evidence/review gates; then vehicle installation model, scan calibration/import, CAD kernel, viewer, exports and UI. Current product still lacks UI, OEM catalogue, CAD, viewer, manufacturing outputs, structural analysis and installer.
