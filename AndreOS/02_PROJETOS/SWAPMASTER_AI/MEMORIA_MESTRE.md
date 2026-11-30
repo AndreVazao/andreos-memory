@@ -513,3 +513,14 @@ Next: confirm CI on latest commit; fix failures if any. Then implement explicit 
 - 7 testes agregados (test boundary clearance corrigido para x=45 mm), public exports e docs. CI push 46473667657 SUCCESS e PR 46473679964 SUCCESS; 4/4 jobs Windows/Linux × Python 3.11/3.12, tests, Ruff e mypy.
 - PR #1 permanece Draft, aberta e unmerged; repo público e develop ativo.
 - Next: vehicle-specific packaging/datum models and explicit placement workflows; follow with uncertainty-aware geometry, scan import/calibration and CAD. Still no desktop UI, viewer, OEM catalogue, CAD generation, manufacturing exports, structural analysis or installer.
+
+## Checkpoint 2026-11-30 — clearances uncertainty-aware
+
+- SwapMaster-AI develop HEAD: 4a2901d4d94af3e97dc440ea911ea668d49476b8.
+- PackagingVolume accepts axis-wise boundary uncertainty; PlacedComponent accepts combined axis-wise envelope/placement uncertainty budget.
+- assess_envelope_placement conservatively reduces each boundary clearance by component+volume uncertainty. Missing budget keeps nominal clearances and review-required; when budgets exist, negative adjusted boundary margin reports outside volume, and insufficient adjusted clearance blocks preliminary fit.
+- Pairwise collision bounds are expanded by component uncertainty budgets; missing component budgets keep otherwise-clear pairs review-required. Angular uncertainty, correlation/statistical confidence, thermal/dynamic movement and flexible geometry remain unmodelled.
+- Updated aggregate powertrain assessment to pass per-component uncertainty budget; tests cover uncertainty reduction, missing budgets, collision gap expansion and aggregate boundary uncertainty.
+- Push CI 46475104649 and PR CI 46475116403 SUCCESS, 4/4 jobs Linux/Windows × Python 3.11/3.12; tests, Ruff, mypy passed.
+- PR #1 remains Draft, open and unmerged; repo public; develop active.
+- Next: vehicle-specific datum/package models, multi-component workflows, then scan import/calibration and CAD. Still no desktop UI, viewer, OEM data catalogue, CAD generation, manufacturing exports, structural analysis or installer.
