@@ -451,3 +451,14 @@ Next: confirm CI on latest commit; fix failures if any. Then implement explicit 
 - Commits: `134aa6db11b4a84cd1f043beae3c8894bb2c329e` (implementation/tests/docs), `e8949fdd187e7d659a2c02ead00ca0f042528fe8` (public export). Latest CI push run `45129640247` and PR run `45129646948` were queued/in progress at checkpoint. Do not mark transform increment complete until latest CI is green.
 - PR #1 remains Draft/unmerged. Repo remains public as authorized.
 - Next: verify CI, fix any test/lint/type failures. Then implement measured coordinate registration with explicit correspondences, residuals and quality gates; no automatic best-fit without traceable acceptance criteria.
+
+
+## Checkpoint 2026-11-30 — transformações de coordenadas CI verde
+
+- HEAD develop do SwapMaster-AI: `2e7a555938f96a376e9ec03c3d58e39c85cd5637`.
+- CoordinateTransform implementado: transformação rígida entre referenciais nomeados, convenção `p_target = R * p_source + t`, mm, rotação ortonormal de mão direita, aplicação, inversão e composição.
+- 10 testes específicos adicionados; commits da implementação e export público culminaram em `2e7a555938f96a376e9ec03c3d58e39c85cd5637` após correção de tipos.
+- CI push run `46287698263` e PR run `46287702835` concluíram success em todos os quatro jobs Windows/Ubuntu × Python 3.11/3.12. Tests, Ruff e mypy aprovados.
+- PR #1 permanece Draft e não foi merged; repositório continua público conforme decisão explícita.
+- Próxima prioridade técnica: registo/alinhamento de pontos medidos, com correspondências explícitas, validação de degenerescência, resíduos individuais, RMS/max residual, limites de aceitação e revisão humana. Não inferir transformações sem evidência; nunca tratar ajuste geométrico como certificação de alinhamento.
+- Ainda sem scan registration, viewer 3D, CAD paramétrico, outputs de fabrico, UI desktop, catálogo OEM real, análise estrutural ou instalador.
