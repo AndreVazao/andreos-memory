@@ -504,3 +504,12 @@ Next: confirm CI on latest commit; fix failures if any. Then implement explicit 
 - CI push 46472577304 e PR 46472589615 SUCCESS, 4/4 jobs Windows/Linux × Python 3.11/3.12; tests, Ruff, mypy aprovados.
 - PR #1 continua Draft, aberta e unmerged; repo público e develop ativo.
 - Next: consolidar o placement de engine+gearbox+auxiliaries com volume do veículo e checks de colisão/clearance; depois datum/scan import e calibration, CAD kernel, viewer, exports e UI. Não há OEM data catalogue, UI, CAD, viewer, manufacturing outputs, structural validation ou installer.
+
+## Checkpoint 2026-11-30 — packaging agregado de powertrain
+
+- SwapMaster-AI develop HEAD: 2a20755f01e19f200eca49b2297be5219b525b2b.
+- Novo domain/assembly_packaging.py agrega assess_envelope_placement e assess_component_pair para uma lista de PlacedComponent (engine, gearbox, auxiliares) contra um PackagingVolume explícito. Reporta placement por componente e collision por par, status aggregate: insufficient, frame mismatch, outside volume, interference, clearance insufficient, review-required, preliminary packaged.
+- Transforms continuam explícitas, sem inferência/optimização; clearance é verificação geométrica conservadora AABB. Não prova fitment completo, serviço, dinâmica, structural, thermal, electrical, safety ou legal compliance.
+- 7 testes agregados (test boundary clearance corrigido para x=45 mm), public exports e docs. CI push 46473667657 SUCCESS e PR 46473679964 SUCCESS; 4/4 jobs Windows/Linux × Python 3.11/3.12, tests, Ruff e mypy.
+- PR #1 permanece Draft, aberta e unmerged; repo público e develop ativo.
+- Next: vehicle-specific packaging/datum models and explicit placement workflows; follow with uncertainty-aware geometry, scan import/calibration and CAD. Still no desktop UI, viewer, OEM catalogue, CAD generation, manufacturing exports, structural analysis or installer.
