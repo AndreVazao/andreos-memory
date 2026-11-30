@@ -535,3 +535,13 @@ Next: confirm CI on latest commit; fix failures if any. Then implement explicit 
 - Push CI 46476420825 e PR CI 46476435078 SUCCESS; 4/4 jobs Windows/Linux × Python 3.11/3.12; tests, Ruff, mypy.
 - PR #1 permanece Draft, aberta e unmerged; repo público e develop ativo.
 - Next: vehicle-specific mounting datum models and installation records; then scan registration/calibration/import, CAD kernel, viewer, technical exports, desktop UI and installer. Product still not complete; no structural verification or manufacturing approval.
+
+## Checkpoint 2026-11-30 — scan CSV point-cloud import
+
+- SwapMaster-AI develop HEAD: fe44021fd005ed19411395c4d5ad176e5c67e4a4.
+- Novo domain/scan_import.py importa XYZ CSV com frame nomeado, IDs opcionais, mm/cm/m/in e valida consistência entre header unit e unidade explícita; uncertainty scalar ou axis-wise, max_points 500k, IDs duplicados, finite coords e missing cells rejeitados.
+- Dataset sem uncertainty mantém REVIEW_REQUIRED; uncertainty importada permite READY_FOR_ENGINEERING_REVIEW. Evidence DOCUMENTED. Parser não calibra, regista, filtra ou rejeita outliers. PLY/OBJ/STL ainda não implementados.
+- 8 testes scan import, public exports e docs. Fixes: header names, float conversions tests use approx, isort/mypy tuple typing.
+- Push CI 46478728522 e PR CI 46478742236 SUCCESS; 4/4 jobs Linux/Windows × Python 3.11/3.12; tests, Ruff, mypy.
+- PR #1 continua Draft, aberta e unmerged; repo público e develop ativo.
+- Next: streaming CSV importer for large scans, then measured scan registration/calibration, vehicle datum integration, CAD kernel, viewer, technical exports, desktop UI and installer. Product remains incomplete; no structural analysis or manufacturing approval.
