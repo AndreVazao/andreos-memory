@@ -462,3 +462,14 @@ Next: confirm CI on latest commit; fix failures if any. Then implement explicit 
 - PR #1 permanece Draft e não foi merged; repositório continua público conforme decisão explícita.
 - Próxima prioridade técnica: registo/alinhamento de pontos medidos, com correspondências explícitas, validação de degenerescência, resíduos individuais, RMS/max residual, limites de aceitação e revisão humana. Não inferir transformações sem evidência; nunca tratar ajuste geométrico como certificação de alinhamento.
 - Ainda sem scan registration, viewer 3D, CAD paramétrico, outputs de fabrico, UI desktop, catálogo OEM real, análise estrutural ou instalador.
+
+## Checkpoint 2026-11-30 — registo rígido de pontos medidos implementado
+
+- SwapMaster-AI develop HEAD: 5055c24eadc8253175445c49ef1854d36fefc9ad.
+- Novo domain/point_registration.py: correspondências explícitas com IDs únicos, coordenadas finitas em mm e evidência; mínimo 3 pontos; rejeita source collinear/coincident; rigid no-scale registration com Davenport quaternion e Jacobi eigen solver em Python puro (sem dependências externas).
+- Calcula transformação rígida, resíduo por ponto, RMS e resíduo máximo. Limites RMS/max configuráveis avaliam apenas qualidade geométrica; resultado mantém review_required=True, sem aprovação de engenharia, sem outlier rejection automático.
+- 6 testes novos (a suite passou 108 testes no CI PR), exports de domínio, Architecture/Roadmap documentados.
+- Corrigidos covariance convention, Ruff import order/line length e redundant mypy casts em commits subsequentes. Final HEAD: 5055c24eadc8253175445c49ef1854d36fefc9ad.
+- PR CI run 46470019255 success, 4/4 jobs (Windows/Linux × Python 3.11/3.12; tests, Ruff, mypy). Push CI 46470001963 tinha os quatro checks individuais aprovados; conclusão global ainda in progress no checkpoint.
+- PR #1 permanece Draft, aberto e unmerged; branch develop ativo; repo público conforme autorização.
+- Próxima prioridade: CI push final; em seguida avançar para quality controls em medições/registro (incerteza, datum provenance, observabilidade/outliers sem rejeição automática) e depois posicionamento/packaging powertrain. Ainda não existe scan import/calibration, viewer 3D, CAD paramétrico, exportações de fabrico, UI desktop, catálogo OEM, structural validation ou instalador.
