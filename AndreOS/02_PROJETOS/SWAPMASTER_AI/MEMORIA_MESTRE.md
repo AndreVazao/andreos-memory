@@ -545,3 +545,12 @@ Next: confirm CI on latest commit; fix failures if any. Then implement explicit 
 - Push CI 46478728522 e PR CI 46478742236 SUCCESS; 4/4 jobs Linux/Windows × Python 3.11/3.12; tests, Ruff, mypy.
 - PR #1 continua Draft, aberta e unmerged; repo público e develop ativo.
 - Next: streaming CSV importer for large scans, then measured scan registration/calibration, vehicle datum integration, CAD kernel, viewer, technical exports, desktop UI and installer. Product remains incomplete; no structural analysis or manufacturing approval.
+
+## Checkpoint 2026-11-30 — scan CSV incremental streaming
+
+- SwapMaster-AI develop HEAD: 8aef1f2d0719770056bf79dd529b1c57b37f2898.
+- scan_import.py now parses rows incrementally from csv.reader instead of materializing a full row list; preserves line numbers, blank-row handling, point limit and header detection. Still receives text; file-backed streaming/progress/cancel remain future UI/service concerns.
+- Header unit validation now checks coordinate and uncertainty column suffixes against explicit unit. Duplicate header names and missing uncertainty cells rejected. Added tests for blank rows, unit consistency and streaming point cap.
+- CI push 46479897524 and PR 46479908051 SUCCESS; 4/4 jobs Windows/Linux × Python 3.11/3.12; tests, Ruff, mypy.
+- PR #1 remains Draft, open and unmerged; repo public; develop active.
+- Next: scan calibration/registration workflow from measured correspondences and uncertainty-aware residuals; then vehicle installation datum integration, CAD kernel, viewer, technical exports, UI and installer. Product remains incomplete; no structural analysis/manufacturing approval.
