@@ -524,3 +524,14 @@ Next: confirm CI on latest commit; fix failures if any. Then implement explicit 
 - Push CI 46475104649 and PR CI 46475116403 SUCCESS, 4/4 jobs Linux/Windows × Python 3.11/3.12; tests, Ruff, mypy passed.
 - PR #1 remains Draft, open and unmerged; repo public; develop active.
 - Next: vehicle-specific datum/package models, multi-component workflows, then scan import/calibration and CAD. Still no desktop UI, viewer, OEM data catalogue, CAD generation, manufacturing exports, structural analysis or installer.
+
+## Checkpoint 2026-11-30 — screening integrado de candidato swap
+
+- SwapMaster-AI develop HEAD: 8300171330a5dd7f553890e4ffc8a2333832165b.
+- Novo domain/swap_candidate.py combina assess_powertrain_candidate, assess_powertrain_assembly e assess_transformed_mounting_geometry num SwapCandidateAssessment agregado.
+- Exige IDs explicitamente colocados para motor e transmissão, verifica que os envelopes colocados correspondem exatamente aos envelopes do catálogo, integra mounting points do veículo + pontos do motor + transform explícita, com tolerância própria (não confunde clearance e tolerância geométrica). Duplicados/missing/envelope mismatch bloqueiam positiva.
+- Status: incompatible, insufficient-data, engineering-review-required, preliminary-candidate. Compatibility ainda mantém mount/transmission checks NOT_ASSESSED, portanto final positive candidate é gated.
+- 5 testes, exports/docs. Corrigido mypy tuple length para reasons: tuple[str,...].
+- Push CI 46476420825 e PR CI 46476435078 SUCCESS; 4/4 jobs Windows/Linux × Python 3.11/3.12; tests, Ruff, mypy.
+- PR #1 permanece Draft, aberta e unmerged; repo público e develop ativo.
+- Next: vehicle-specific mounting datum models and installation records; then scan registration/calibration/import, CAD kernel, viewer, technical exports, desktop UI and installer. Product still not complete; no structural verification or manufacturing approval.
