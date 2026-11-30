@@ -473,3 +473,13 @@ Next: confirm CI on latest commit; fix failures if any. Then implement explicit 
 - PR CI run 46470019255 success, 4/4 jobs (Windows/Linux × Python 3.11/3.12; tests, Ruff, mypy). Push CI 46470001963 tinha os quatro checks individuais aprovados; conclusão global ainda in progress no checkpoint.
 - PR #1 permanece Draft, aberto e unmerged; branch develop ativo; repo público conforme autorização.
 - Próxima prioridade: CI push final; em seguida avançar para quality controls em medições/registro (incerteza, datum provenance, observabilidade/outliers sem rejeição automática) e depois posicionamento/packaging powertrain. Ainda não existe scan import/calibration, viewer 3D, CAD paramétrico, exportações de fabrico, UI desktop, catálogo OEM, structural validation ou instalador.
+
+## Checkpoint 2026-11-30 — comparação de mounts com transform explícita
+
+- SwapMaster-AI develop HEAD: 46af4ed3724d44f45f834525165cd7a21fcdfe8c.
+- Implementado assess_transformed_mounting_geometry: aplica CoordinateTransform fornecida explicitamente (sem calcular/inferir), verifica nomes de frame source/target, IDs, contagem, tolerância axis-wise e discrepâncias geométricas.
+- Evidência não confirmada no transform ou pontos bloqueia status positivo e devolve MATCH_REQUIRES_REVIEW. Resultado PRELIMINARY_GEOMETRY_MATCH não significa aprovação estrutural/fitment. Corrigida também condição de dados insuficientes no serviço anterior.
+- 5 testes novos para transform, frame mismatch, review evidence, geometry mismatch e missing transform. Exports e docs Roadmap/Architecture atualizados.
+- Push CI run 46470916466 SUCCESS; PR CI run 46470932894 SUCCESS. Quatro jobs Windows/Linux × Python 3.11/3.12 passaram tests, Ruff e mypy.
+- PR #1 permanece Draft, aberta e unmerged; repo público; develop ativo.
+- Próximo: modelar instalação/posicionamento do powertrain no compartimento (envelopes + transform explicitamente fornecida, clearance/collision screening preliminar), antes de scan import e CAD kernel. Ainda não há UI, viewer, CAD, exports, catálogo OEM real, análise estrutural ou instalador.
