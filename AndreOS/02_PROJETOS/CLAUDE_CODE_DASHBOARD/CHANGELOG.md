@@ -53,6 +53,12 @@
 - O catálogo de seis Skills e o índice estão presentes. Não foi feita chamada ao modelo; por isso, a descoberta automática das Skills dentro de uma conversa continua por validar e não é declarada como confirmada.
 
 
+## 2026-10-10 — Centro de Ferramentas e controlo limitado de aplicações
+- Adicionado painel Ferramentas para pesquisar e abrir atalhos do Windows com confirmação.
+- Adicionadas ações limitadas para listar janelas, inspecionar controlos e clicar botão acessível exato/único, também com confirmação e bloqueios de ações sensíveis por nome.
+- Criadas cinco automações reutilizáveis e duas Skills novas (total 8).
+- Catálogo local encontrou 159 atalhos. O controlo de janelas foi testado através do script PowerShell e API local.
+- Limitações: sem garantias para jogos com interface canvas; a invocação autónoma das ações diretamente pelo modelo não está ativada/confirmada. Nenhum jogo foi aberto e nenhuma chamada adicional ao modelo foi feita.
 ## Centro de Ferramentas, launcher e automações — 2026-10-10
 - Adicionado botão Ferramentas no cabeçalho e uma janela de controlo com pesquisa de aplicações, ações de janela e automações reutilizáveis.
 - GET /api/apps lista atalhos .lnk/.url nas pastas conhecidas do Menu Iniciar, Ambiente de Trabalho e respetiva pasta OneDrive. A lista é limitada a 500 atalhos e profundidade 5; não pesquisa o registo nem executa programas automaticamente.
