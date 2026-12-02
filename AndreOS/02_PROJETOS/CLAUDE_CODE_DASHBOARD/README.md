@@ -102,6 +102,7 @@ O guia completo da aplicação está em C:\ProgramasGodMode\ClaudeCode-Dashboard
 - Sintaxe de server.js e public/app.js verificada sem erros (exit code 0). Ficheiros das seis Skills presentes no diretório esperado.
 - Pendente: reiniciar o dashboard para carregar o servidor atualizado; verificar /api/status; fazer um teste end-to-end de leitura que confirme a descoberta de Skills sem editar ficheiros. Não foi feita chamada ao modelo durante esta fase para evitar consumo de quota e alterações acidentais.
 
+
 ### Validação operacional final — 2026-10-10
 - Dashboard iniciado em background após as alterações. GET /api/status confirmou ok=true, FCC disponível, CLI disponível e os sete projetos esperados.
 - Pedido direto a http://127.0.0.1:8082/admin devolveu HTTP 200. O script de verificação do FCC teve um timeout transitório no seu próprio pedido HTTP durante o arranque; a verificação posterior confirmou que o endpoint estava saudável.
@@ -116,3 +117,22 @@ O guia completo da aplicação está em C:\ProgramasGodMode\ClaudeCode-Dashboard
 - Duas Skills novas: reusable-automations e windows-app-control; total 8. Jogos sem controlos acessíveis ao Windows podem exigir intervenção manual.
 - Limite: a abertura e interação limitada estão disponíveis no Centro de Ferramentas; a invocação direta dessas ações pelo modelo no chat não está confirmada nem foi ativada. Não foram lançados programas/jogos nem executada nova chamada ao modelo.
 - Validação pendente após as últimas edições: confirmação visual do painel e nova verificação de sintaxe de app.js. /api/status, /api/apps (159), /api/automations (5) e /api/desktop/control (windows) responderam durante os testes anteriores.
+## 2026-10-10 — Centro de Ferramentas, aplicações e automações
+- Implementado no dashboard um painel Ferramentas com catálogo de atalhos Windows, automações reutilizáveis e controlo limitado de janelas.
+- O catálogo lê apenas atalhos .lnk/.url do Menu Iniciar, Desktop e OneDrive/Ambiente de Trabalho, com limite de 500 itens e profundidade 5. A abertura só aceita IDs atuais do catálogo e a interface confirma antes de lançar.
+- Criado tools/desktop-control.ps1: lista janelas, inspeciona controlos de UI Automation e clica apenas um botão ativo, visível, com nome exato e único. Sem coordenadas, digitação de credenciais ou bypass de CAPTCHA/DRM/anti-cheat.
+- API local: GET /api/apps, GET /api/automations, POST /api/apps/launch, POST /api/desktop/control (ações windows/inspect/click limitadas). O servidor continua a ouvir apenas em 127.0.0.1.
+- Cinco procedimentos reutilizáveis: diagnóstico, atualização segura, testes/relatório, plano de backup e problemas novos. Skills locais passam de seis para oito.
+- Verificado: desktop-control.ps1 windows listou duas janelas visíveis e inspect listou controlos acessíveis do Chrome; /api/apps encontrou 159 atalhos. Não foi lançado nenhum programa real durante o teste.
+- A interface só consegue automatizar controlos expostos via UI Automation. Jogos renderizados em canvas podem não permitir clicar nos botões através desta técnica.
+- Ainda por validar: reinício final do servidor e teste integrado do painel após as últimas alterações. Não foi executada nova chamada ao modelo.
+
+
+## Experiência de conversa e scroll independente — 2026-10-10
+- Ajustado o layout para que a barra lateral tenha a sua própria lista de conversas com scroll vertical independente, sem scroll propagado para o histórico principal.
+- A lista de conversas ocupa o espaço vertical disponível entre os controlos fixos da barra; deixou de estar limitada a 40vh, o que evita áreas vazias e melhora a navegação quando existem muitas conversas.
+- Aumentada a área clicável dos itens de conversa para 42px de altura mínima, com foco de teclado visível e nome da conversa alinhado de forma consistente.
+- A conversa usa scroll vertical isolado (`overscroll-behavior-y: contain`) e mantém cabeçalho/compositor fixos. O menu móvel continua a ser um painel sobreposto.
+- Corrigido o auto-scroll: o código tentava definir `scrollTop` em `#messages`, que não é a área scrollável; agora desloca `.conversation` para o fim ao renderizar novas mensagens.
+- Verificações: `node --check` em `public/app.js` e `server.js` terminou com código 0; CSS servido em `http://127.0.0.1:8091/style.css` contém as regras novas; `/api/status` respondeu `ok:true`; `/api/apps` respondeu 200 com 159 atalhos; `/api/automations` respondeu 200 com 5 automações; `/api/desktop/control` aceitou a consulta de janelas com HTTP 200.
+- O dashboard não tem pasta `.git` em `C:\ProgramasGodMode\ClaudeCode-Dashboard`, pelo que as alterações de UI estão aplicadas localmente, mas não foram versionadas num repositório próprio.
