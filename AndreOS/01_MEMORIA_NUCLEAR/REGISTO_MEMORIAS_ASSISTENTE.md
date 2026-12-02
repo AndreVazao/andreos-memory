@@ -31,6 +31,17 @@ A antiga memória Obsidian foi preservada em `C:\AndreOS-Memory-LEGACY-2026-10-0
 
 ## 3. DGM-MAT
 
+### Continuidade operacional — 2026-10-16
+
+- A implementação do executor governado e a ligação ao cockpit estão em branches/PRs de trabalho; não assumir que estão instaladas no PC.
+- Registo detalhado e sequência de validação: `AndreOS/02_PROJETOS/DGM-MAT/EXECUTOR_DASHBOARD_CONTINUIDADE_2026-10-16.md`.
+- Regra de integração: catálogo explícito, sessão autenticada de operador, auditoria persistente fail-closed, shell=False, sem comandos arbitrários, sem elevação administrativa e sem start/stop de processos sem prova de ownership por PID + hora de início.
+- Estado real até validação do PC: código alterado em branches remotas; testes focados ainda não executados no PC; sem instalação/ativação confirmada.
+- Auditoria estática adicional em 2026-10-16: catálogo vazio/malformado já é recusado no cockpit; falhas de refresh limpam comandos antigos e desativam execução; paths com caracteres inválidos são recusados no backend. Foram acrescentados testes e workflows manuais de verificação, ainda sem execução confirmada.
+- Workflows de teste dedicados foram criados nas branches, mas a via mais direta para testar antes de merge é o workflow `Autonomy Validation` já existente em main: foi estendido na branch DGM-MAT para executar os testes de executor/auditoria/API e os 5 testes Node do cockpit. Continua `workflow_dispatch` apenas, sem gatilhos automáticos.
+- Estado revisto: os PRs #1 (cockpit), #74 (executor) e #7 (memória) estão todos `mergeable_state=clean`, 0 commits atrás de `main`; #74 e #7 continuam draft. Isto não equivale a testes aprovados.
+- Verificação estática final: JS parse PASS, IDs DOM completos, validação do catálogo e fail-closed presentes, 5 testes Node escritos, testes Python focados reforçados. Nenhum workflow foi executado; a integração GitHub disponível não expõe dispatch de workflows.
+
 ### Objetivo
 
 DGM-MAT é o núcleo operacional/God Mode do ecossistema AndreOS. A visão é um sistema estilo cockpit/Jarvis:
@@ -250,3 +261,23 @@ Regra central:
 
 Detalhes:
 `AndreOS/05_LOGS_IA/DGM-MAT_DIGITAL_ORGANIZATION_FOUNDATION_2026-10-08.md`.
+
+
+## 15. DGM-MAT — merge executor/cockpit e builds Windows — 2026-10-16
+
+- Integrados em GitHub main: DGM-MAT PR #74 (executor governado), DGM-Cockpit-Frontend PR #1 (cockpit PC) e AndreOS Memory PR #7 (continuidade).
+- Preparados e integrados dois workflows manuais (workflow_dispatch, sem execução automática): DGM-MAT windows-backoffice-dashboard-build.yml produz pacote Windows PyInstaller onedir + dashboard; DGM-Cockpit-Frontend windows-dashboard-build.yml produz ZIP estático com atalho para http://127.0.0.1:8181/app/.
+- O instalador Windows proposto cria arranque oculto na pasta Startup comum para qualquer utilizador que inicie sessão e um atalho público separado para abrir o dashboard sob pedido. A instalação global pede UAC; o back-office não é elevado.
+- Estado real: workflows ainda não despachados; nenhum artefacto EXE/ZIP foi gerado/verificado e nenhuma alteração foi instalada no PC. Não afirmar funcionamento antes de testes CI + validação no Windows real.
+- Fonte de detalhe: AndreOS/02_PROJETOS/DGM-MAT/EXECUTOR_DASHBOARD_CONTINUIDADE_2026-10-16.md.
+
+
+## 16. CodeRabbit como revisor transversal de projetos GitHub — 2026-10-18
+
+- O proprietário ativou CodeRabbit no GitHub. Usar como segunda camada de revisão nos PRs de projetos públicos AndreVazao, começando pelo DGM-MAT, quando o bot estiver disponível.
+- Política canónica e fluxo: `AndreOS/02_PROJETOS/DGM-MAT/CODERABBIT_GITHUB_REVIEW_POLICY.md`.
+- Não aceitar autofix nem sugestões em lote sem inspeção. Confirmar findings no diff, contratos, chamadores, histórico e testes; classificar bloqueadores/menores/falsos positivos; adicionar testes de regressão quando fizer sentido.
+- Confirmar que a revisão corresponde ao HEAD atual: o CodeRabbit é incremental e pode não rever commits já analisados. Depois de corrigir, reexecutar testes e CI.
+- CodeRabbit nunca substitui CI, testes reproduzíveis, revisão de segurança, validação Windows/runtime ou aprovação de merge. Nunca remover testes/requisitos de segurança para obter CI verde e nunca incluir credenciais ou dados privados em prompts/comentários.
+- Não assumir disponibilidade ou preço permanentes; verificar condições atuais, especialmente em repositórios privados.
+- Registo do primeiro uso: DGM-MAT PR #88 em 2026-10-18; a gate inicial falhou e foram identificadas correções adicionais. Estado e commits atualizados em `AndreOS/02_PROJETOS/DGM-MAT/REPOSITORY_GOVERNANCE_AND_CONSOLIDATION_2026-10-18.md`.

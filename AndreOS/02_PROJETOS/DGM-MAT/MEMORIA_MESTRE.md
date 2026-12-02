@@ -535,3 +535,72 @@ A nova `core/conversation_intelligence/knowledge_store.py` persiste intenções,
 Verificação local após estas alterações: a suite focada `tests/conversation_intelligence` passou (24 testes); a regressão combinada de `conversation_intelligence`, `contracts`, `organization`, `autonomy`, `security` e `cockpit` terminou com exit code 0. A regressão encontrou e corrigiu nesta branch um bug de relógio injetado na criação de pedidos de intervenção humana. Não houve workflow PR-triggered devolvido pelo GitHub; CI continua por confirmar. PR não está merged e permanece em draft.
 
 Memória detalhada: `DGM-MAT_CONVERSATION_INTELLIGENCE_EVIDENCE_MODEL_V1_2026-10-10.md`. Código: `core/conversation_intelligence/progress_store.py`, `core/conversation_intelligence/pipeline.py`, `core/conversation_intelligence/knowledge_store.py`. A sincronização local de `C:\\AndreOS-Memory` foi confirmada após fast-forward; foi mantido um stash de segurança das alterações locais anteriormente não publicadas.
+
+## Checkpoint 2026-10-11 — agentes partilhados e adaptação ao hardware
+
+- Decisão do utilizador: DGM-MAT, VazaoSovereignTrader, Baribudos Studio e futuros projetos devem poder solicitar o mesmo Claude Code Free/FCC como agente especializado, mantendo isolamento de projetos, permissões, credenciais e memória. DGM-MAT continua coordenador e autoridade de políticas.
+- O software deve adaptar-se ao hardware detetado em cada instalação. O PC atual (~3 GiB RAM) é apenas um perfil de implantação limitado, não um teto de arquitetura. Num futuro PC i7 com 32–64 GiB, aumentar elegibilidade de modelos e concorrência com base em capacidade real, testes e limites configurados.
+- Criado `docs/architecture/ADAPTIVE_RUNTIME_CAPABILITY_AND_SHARED_AGENTS_2026-10-11.md` no DGM-MAT e cópia na pasta canónica de memória. Define perfil de capacidade read-only, encaminhamento local→FCC/NIM conforme tarefa e quota, FREE-ONLY/PAID-DENY, isolamento por projeto e gates de integração.
+- Verificações: DGM-MAT `/health` saudável; Ollama API versão 0.23.0; FCC/NIM marcado configurado. A resposta end-to-end do FCC não foi validada nesta passagem. A lista exata de modelos locais deve ser consultada antes de os encaminhar por nome.
+- Diagnóstico FCC: existe Git Bash em `C:\Program Files\Git\bin\bash.exe`; ocorreram `bash.exe.stackdump` com referência a `msys-2.0.dll`. A tentativa de alteração segura de `ClaudeCode-Dashboard/server.js` falhou porque Windows reportou o ficheiro em utilização; o original ficou intacto e foi criado `server.js.bak-20261011-gitbash`. A correção do caminho Bash ainda não foi aplicada nem validada.
+- O endpoint administrativo FCC reporta `0.0.0.0:8082`; alcance por interfaces externas ainda não foi verificado. Tratar como risco aberto, sem alterar firewall/configuração às cegas.
+- Monitorização read-only do DGM-MAT continuava ativa às 07:23 de 2026-10-11, com health HTTP 200, PID 3480 estável e 555 checkpoints (552 FAILED, 3 QUEUED). A monitorização está prevista até às 08:00; ainda não fechar relatório final.
+- O provider registration do DGM-MAT permanece safe-off. Não ligar FCC como executor geral antes de adapter estreito, cancelamento, redaction, autorização durável, isolamento de projeto e testes de integração. Sem push, commit ou GitHub Actions nesta passagem.
+
+
+## 2026-10-11 — DGM-MAT adaptive runtime implementation checkpoint
+
+- Implemented `core/governance/runtime_capability_profile.py` in DGM-MAT: read-only host observations (OS, logical CPU count, total/available RAM, process RSS), adaptive capacity tiers, host-scaled memory safety reserve, optional-inference eligibility and bounded concurrency. Unknown capacity is explicitly unknown and disables optional inference; this is not a permanent limit for the current PC.
+- Added `GET /governance/runtime-capabilities` in `core/api/governance_api.py`.
+- Added `tests/unit/test_runtime_capability_profile.py`. Validation: 8 tests passed including the existing resource-monitor lifecycle tests; compilation and `git diff --check` passed.
+- Current observation only: Windows, 2 logical cores, ~2.96 GiB total RAM, ~0.98 GiB available; optional inference currently disabled because available RAM is at/below the safety reserve. Recompute on the stronger host; do not carry this observation forward as a permanent restriction.
+- The running API was not restarted, so the route is implemented in source but not loaded by the currently running process. No commit/push.
+- Vercel quota investigation: `core/api/api_server.py` starts a rendezvous registration heartbeat every 60 seconds; `core/federation/rendezvous_client.py` POSTs to `https://dgm-mat-rendezvous.vercel.app/api/rendezvous`. If continuously running, this is ~1,440 registration attempts/day before other traffic. Strong candidate for the 2,000-request alert, not proof of billable usage. Leave the heartbeat/Vercel settings unchanged until the user chooses a fix because PC/mobile discovery depends on it.
+- Remaining DGM-MAT work: add a bounded, testable routing decision layer using the profile and verified provider observations; enumerate installed Ollama models; validate FCC end-to-end before adapter integration; retain project isolation and explicit gates for side effects/paid providers.
+
+
+## 2026-10-11 — Vercel rendezvous pausado até ativação do telemóvel
+
+Decisão do utilizador: como o telemóvel ainda não está instalado/configurado e a quota Free do Vercel foi excedida, pausar a descoberta rendezvous até o sistema PC/telemóvel estar pronto para entrar em operação.
+
+Implementação em `core/api/api_server.py`:
+- `DGM_RENDEZVOUS_ENABLED` tem por defeito o valor desligado. O heartbeat só arranca se a variável estiver explicitamente definida como `1/true/yes/on`.
+- Quando for reativado, o intervalo por defeito passa a 20 minutos (1200 s), configurável por `DGM_RENDEZVOUS_INTERVAL_SECONDS` e limitado entre 60 s e 24 h.
+- Não foram feitas alterações no projeto Vercel nem no endpoint remoto.
+- Backup anterior à alteração: `core/api/api_server.py.bak-rendezvous-pause-20261011`.
+
+Aplicação: o Core foi reiniciado de forma controlada para carregar a nova política. O PID anterior 3480 foi substituído pelo PID 7096. Health voltou a HTTP 200 em `127.0.0.1:8181`; o listener continua apenas em loopback. Não existiam overrides de ambiente User/Machine para as duas variáveis no momento da verificação, pelo que o heartbeat fica desativado no processo atual e em arranques normais futuros, até ativação explícita.
+
+Testes: `tests/unit/test_rendezvous_heartbeat_policy.py` cobre default desativado, ativação explícita e intervalo de 20 minutos/limites; em conjunto com os testes do perfil adaptativo e lifecycle do resource monitor, 14 testes passaram. Compilação Python e `git diff --check` passaram. A nova rota de capacidades devolveu 403 sem sessão, consistente com a política de autenticação global; não foi testada com uma sessão autorizada.
+
+Nota de quota: 60 s representavam ~1.440 tentativas de registo por dia de uptime contínuo; o novo intervalo de 20 minutos representará ~72 tentativas/dia quando reativado. Isto não prova o consumo faturável exato do Vercel. A quota excedida não é reposta por esta alteração; a ação apenas impede novas chamadas originadas por este heartbeat no runtime reiniciado.
+
+Reativar apenas quando o utilizador autorizar a entrada em operação PC/telemóvel; definir explicitamente `DGM_RENDEZVOUS_ENABLED=1` e confirmar a quota/uso do Vercel antes. Não commitar nem publicar sem autorização.
+
+
+## 2026-10-11 — Inventário inicial do setup e contrato de reinstalação do DGM-MAT
+
+O utilizador definiu como requisito de produto: DGM-MAT deve lembrar e inventariar o setup de programas, runtimes, modelos, skills, agentes e ferramentas usados nos projetos; se faltar uma ferramenta, deve pesquisar fontes confiáveis, explicar ao André por que é necessária e pedir autorização antes de instalar. No futuro, um instalador Windows de um clique (.exe) deve detetar o ambiente, instalar apenas os pré-requisitos aprovados, verificar o resultado e deixar o sistema pronto noutro PC. Credenciais futuras devem ser obtidas por Vault aprovado, nunca guardadas em texto simples nem incluídas em memória, logs ou manifestos. Aprovação humana obrigatória para instalações, upgrades, elevação, novas credenciais, permissões, licenças, alterações de sistema/rede e qualquer custo.
+
+Foi criado o documento de arquitetura/operacional:
+`C:\ProgramasGodMode\DGM-MAT\docs\architecture\PC_SETUP_AND_REPROVISIONING_INVENTORY_2026-10-11.md`
+
+Snapshot observado em 2026-10-11:
+- Windows 10 Home 10.0.19045 x64; Intel Pentium Dual T3200, 2 cores; 3,180,204,032 bytes RAM. Isto descreve apenas a máquina atual, não é um limite permanente.
+- Python 3.12.6; Node.js 24.20.0; npm 11.19.0; Git 2.45.1.windows.1; Git Bash em `C:\Program Files\Git\bin\bash.exe`; WinGet 1.28.240; Chocolatey presente, versão não registada.
+- Ollama 0.23.0, API local a responder; modelos listados: qwen2.5:1.5b, qwen2.5-coder:1.5b, llama3.2:1b, deepseek-r1:1.5b.
+- Comando VS Code presente; versão ainda por recolher.
+- Free Claude Code/FCC: `fcc-server.exe` observado em `%USERPROFILE%\.local\bin\fcc-server.exe`; workspace do dashboard `C:\ProgramasGodMode\ClaudeCode-Dashboard`; processos FCC/Python/Node em execução no momento. A configuração NVIDIA NIM foi reportada anteriormente como pronta, mas tem de ser novamente validada ponta a ponta e com limites/quota; não assumir que processo ativo equivale a ferramenta operacional.
+- Core DGM-MAT respondeu healthy em `127.0.0.1:8181/health`.
+- Venv do VazaoSovereignTrader observado em `C:\ProgramasGodMode\VazaoSovereignTrader\PC_ENGINE\.venv`.
+- Workspace `C:\ProgramasGodMode`; runtime `C:\DevopGodMode`; memória ativa `C:\AndreOS-Memory`; origem GitHub `AndreVazao/andreos-memory`, branch main. Preservar o arquivo de legado `C:\AndreOS-Memory-LEGACY-2026-10-07`; não usar/modificar `C:\ProgramasGodMode\DGM-MAT-FULL-MIRROR`.
+- Desktop Commander avisou que 99% da quota mensal estava usada. Agrupar leituras futuras e reduzir chamadas remotas até renovação.
+
+Este snapshot é parcial, baseado em observação read-only; não é inventário completo. Faltam FCC/skills/MCP/browser/VS Code extensions/services/scheduled tasks/PATH/venvs/dependências por repo, fontes oficiais, hashes/assinaturas, licenças e planos de rollback. Não foi feita instalação, alteração do FCC/Vercel, commit ou push nesta etapa.
+
+Contrato de evolução: descoberta read-only → comparação com manifestos por projeto → proposta concreta e aprovação do André → instalação idempotente por fonte oficial → verificação de assinatura/hash/exit code/health check → relatório redigido sem segredos → atualização da memória. Instalador futuro deve suportar preflight, cancelamento, retoma, rollback e perfis adaptativos de hardware; não descarregar tudo indiscriminadamente.
+
+
+## Checkpoint de estabilização — 2026-10-19
+
+O estado atual da estabilização do cérebro está registado em [`STABILIZATION_CHECKPOINT_2026-10-19.md`](STABILIZATION_CHECKPOINT_2026-10-19.md). O Backend Phase Gate run #87 passou no HEAD `6519b591976afa8e938153426b5f7e47cdb48d06` do PR #88; a revisão CodeRabbit desse HEAD ainda está pendente e não houve merge. A correção independente de deteção de README em falta está numa branch separada, com teste ainda não executado. A CI verde não substitui a validação end-to-end no PC Windows.
