@@ -2,7 +2,7 @@
 
 Fonte canónica: AndreOS/02_PROJETOS/VAZAO_SOVEREIGN_TRADER/ no repositório andreos-memory.
 Produto: AndreVazao/VazaoSovereignTrader.
-Último main confirmado do produto: 5910c641211d8fe7c7ef5c107515e9cbf028204a.
+Último main observado do produto: 7d680ebafe65cab7842ff690617804238c46b18c (2026-10-27; confirmar novamente antes de qualquer merge).
 
 ## Missão
 Trader soberano, local-first, auditável e PAPER-first. O PC é o centro de controlo; browser, Windows e Android/emulador são superfícies operacionais. Cloud/Vercel coordena/sincroniza/aprende, mas não concede autorização autónoma para trading REAL.
@@ -185,3 +185,185 @@ Claude Code v2.1.112 e o smoke FCC/NVIDIA NIM foram encontrados na memória tran
 - Commit local seguinte `97048dd` atualiza documentação com verificação Vercel. `git diff --check` e `py_compile` passaram; 17 testes supervisor/context/research + 8 testes de fronteira REAL passaram (25 total). Testes executados com `VST_LOCAL_CONTEXT_AI=off` para não arrancar daemon durante a suíte.
 - API Vercel: health `200`, GET endpoint lease `405`, POST anónimo `{}` `401 unauthorized`. Rotas estão implantadas. Inventário de environment variables Vercel vazio (`envs=[]`, `hiddenProductionEnvCount=0`). Supabase lista apenas `baribudos-studio-website` INACTIVE; nenhum projeto ativo de shared-learning/trader. Descoberta autenticada PC/mobile ainda não funciona ponta-a-ponta; falta backend/env. Nenhuma chave/valor de segredo foi lido; nenhum projeto criado ou deployment alterado por política de custo zero.
 - Branch de produto continua local `hardening/require-client-order-id-at-real-boundary`; commits desta sessão `d7d6a05`, `97048dd`. `artifacts/` segue untracked e não foi commitado. Sem chamadas a exchange, operações de capital ou REAL.
+
+## Continuidade Android/LAN/Tailscale — 2026-10-20
+
+- Produto repo: `AndreVazao/VazaoSovereignTrader`; trabalho ativo na única PR #388: https://github.com/AndreVazao/VazaoSovereignTrader/pull/388, branch `feat/headless-clients-office-apk-2026-10-20`. Não abrir PR paralela para este bloco e não fazer merge sem decisão/validação.
+- Android agora tem campos separados `lan_url` e `tailscale_url`, guardados localmente em `connection.json`. Configuração antiga `pc_url` é migrada para LAN por compatibilidade; não inferir que é Tailscale.
+- `GET` pode passar de LAN para Tailscale apenas após falha de rede/timeout; pedidos não-GET, uploads e comandos nunca são repetidos automaticamente. Respostas HTTP 401/403 são definitivas e não desencadeiam failover.
+- `/health` é público e só prova reachability; a validação de autenticação exige uma futura leitura privada protegida. Nenhum endereço LAN/token é publicado em Vercel.
+- Actions run #45 / ID 39419467665 passou os testes atuais do seletor e construiu/uploadou APK debug. Isto não prova que o APK arranca no telefone. A validação física Android 16/logcat continua pendente.
+- Documentação do produto atualizada em `docs/ANDROID_LAN_TAILSCALE_IMPLEMENTATION_CONTRACT.md` e `docs/PROJECT_CONTEXT.md`. Próximos passos: testes mockados de `_request`/migração, autenticação via endpoint privado, confirmar layout e validar no aparelho. Não tocar em REAL/trading engine.
+
+## Checkpoint 2026-10-27 — recuperação de avanços externos e novo teste L2
+
+- Produto main observado em 7d680ebafe65cab7842ff690617804238c46b18c (docs/audit refresh).
+- PR #495 aberto: sincronizador OKX ligado ao runner L2; persistência por venue (Binance/Coinbase/OKX), Python tests green, Windows EXE workflow success com artefacto. Não demonstra edge executável.
+- PR #496 criado como extensão de #495: helper de persistência testável, routing dedicado por venue e rejeição fail-closed para venue desconhecida. Python/Windows CI estava em progresso na última verificação; não declarar green sem rever run.
+- Branding: PR #491 Android APK CI success; PR #492 Windows EXE/installer CI success e artefacto publicado. Device/browser visual validation ainda pendente.
+- PR #488 fail-closed Coinbase continua aberto; não confundir com código já merged.
+- Regra: não fazer merge automaticamente. PAPER/read-only, sem live orders, sem credenciais privadas. Persistência de livro sincronizado != edge económico; ainda faltam mapping canónico validado, custos/fill assumptions, frescura/skew, integração/replay e evidência.
+## Correção/atualização — 2026-10-27 08:26 UTC
+- PR #495 foi merged por outra sessão/conta em 08:23 UTC, merge commit 011efeb26db80291a96032d1de042c2c3fed6389. O código OKX -> runner e JSONL separado por venue está agora em main.
+- PR #496 foi criado com base no commit pré-merge e depois fechado para evitar PR divergente; não usar como referência ativa.
+- PR #497 é a versão limpa do teste de persistência sobre main: https://github.com/AndreVazao/VazaoSovereignTrader/pull/497, branch test/l2-persistence-contract-main-2026-10-27.
+- PR #497 acrescenta helper de persistência testável, teste de routing Binance/Coinbase/OKX e fail-closed para venue desconhecida, e clarifica documentação.
+- CI #497 ainda em execução: Python tests run 40473392788 e Windows EXE run 40473392950. Não afirmar green até conclusão.
+- A branch temporária #496 está fechada; não fazer merge dela.
+## Checkpoint 2026-10-27 — Android emulator + Maestro
+
+- Produto main observado: 011efeb26db80291a96032d1de042c2c3fed6389.
+- PR #497 permanece aberto: https://github.com/AndreVazao/VazaoSovereignTrader/pull/497. Python tests run 40473392788 e Windows EXE run 40473392950 concluíram success. Não fazer merge automaticamente.
+- PR #499 aberto: https://github.com/AndreVazao/VazaoSovereignTrader/pull/499; branch feat/android-emulator-maestro-smoke-2026-10-27, HEAD 826b6a8a10cc58a39cfe28cb4c993da39ba2d4f2.
+- PR #499 adiciona workflow `.github/workflows/android-emulator-maestro.yml`, flow `.maestro/android-startup-smoke.yaml` e docs `docs/ANDROID_EMULATOR_TESTING.md`.
+- O workflow constrói APK de teste x86_64 temporário, inicia Android API 35 no runner Linux via KVM, instala APK, corre Maestro CLI, confirma processo vivo, captura screenshot/logcat e usa OCR para verificar texto inicial. O APK x86_64 não é release; o workflow APK de produção ARM64 fica separado.
+- Run #40475487893 estava `in_progress` na última consulta; não afirmar sucesso até terminar e inspecionar logs/artifact. Link: https://github.com/AndreVazao/VazaoSovereignTrader/actions/runs/40475487893.
+- Maestro CLI open-source sem Maestro Cloud/token; sem custos de serviço extra previstos além dos limites normais de GitHub Actions. Confirmar limites/consumo se necessário.
+- Windows já é testado em runner Windows nativo, com build/smoke do EXE e instalador. Não se implementou nested Windows VM; não é necessário para o smoke de pacote. Máquina Windows física do utilizador ainda não foi testada.
+- Não há ligação à PC API/exchanges, credenciais ou ordens. Teste é apenas smoke de arranque e renderização, não cobertura completa de funcionalidades ou dispositivo físico.
+- Próximo passo: verificar run #40475487893, corrigir falhas se houver; depois ampliar Maestro para navegação do cockpit se os seletores de Kivy forem verificáveis. Manter PAPER/read-only.
+
+## Atualização operacional 2026-10-27 — Android UI smoke
+- PR #499 cria workflow Android emulator + Maestro, mas o run #40475487893 falhou depois de build APK e boot do emulador passarem: o script não encontrou o APK por usar caminho relativo incompatível com o diretório de trabalho do action.
+- PR #500 (https://github.com/AndreVazao/VazaoSovereignTrader/pull/500) corrige pesquisa do APK via GITHUB_WORKSPACE e reforça recolha de evidência; run #40484665409 estava queued na última verificação.
+- Branding: PRs #489–#493 estão abertos, não integrados em main. #489 fundo do escritório virtual; #490 arte no APK; #491 ícone launcher Android; #492 ícones Windows EXE/instalador; #493 placa do CEO. A presença de ficheiros/PRs não significa aplicação em todas as interfaces. O shell web tem SVG no topo; MOBILE_APP ainda mostra VST textual e PC_ENGINE/api/cockpit.py usa cabeçalho textual. Falta consolidação visual transversal e validação de build/renderização.
+- Estado base observado: main 011efeb26db80291a96032d1de042c2c3fed6389. Não fazer merge automático; utilizador faz merge. PAPER/read-only permanece obrigatório.
+
+
+## GitHub hygiene — 2026-10-27
+
+- Main do produto confirmado: `a109a2d0c7be18364cbfeee38f89aded327037cf`.
+- PRs merged nesta limpeza: #498 (`087144e668769ab6e51c2e524597703b61ae2240)) e #489 (`a109a2d0c7be18364cbfeee38f89aded327037cf)).
+- Apenas PR aberto no produto: #500 (Android emulator/Maestro smoke + correção de paths), HEAD `5c1b96f0b99a42408769fc04757926074cc0beff`; run #40502699078 ainda em progresso na última consulta.
+- PRs #485, #486, #488, #490–#493, #497 e #499 fechados sem merge devido a conflitos/dependências. Os respetivos branches continuam no repositório; alterações pendentes têm de ser reintroduzidas e testadas antes de serem consideradas integradas.
+- Branch de trabalho sem PR: `feat/vst-brand-consolidation-2026-10-27`, commit `edcd4ed4cdd6bb9b82e659333fa0fb88a3d8c136`. Não está validada nem merged.
+- Política continua PAPER/read-only, fail-closed e sem merge de #500 antes do CI verde.
+
+
+## Estado operacional atualizado — 2026-10-27 13:12 UTC
+
+- PR aberto único: #501 — https://github.com/AndreVazao/VazaoSovereignTrader/pull/501.
+- Branch ativa única: `work/trader-consolidation-2026-10-27`, head `c2dc321c79d34b5feee16df5c7e6b71b36ff4e31`; comparada com main: 9 commits ahead, 0 behind.
+- PR #500 fechado sem merge por divergência de base; o trabalho foi transportado para #501.
+- #501 consolida Android emulator startup smoke (Maestro, screenshot/logcat/OCR), correção fail-closed de eventos Coinbase L2 rejeitados, heartbeat OKX sem delta range falso, testes e documentação L2.
+- Checks pendentes na última consulta: Python tests #3117, Windows EXE #818 e Android Emulator UI Smoke #8. Merge bloqueado até confirmação dos resultados finais.
+- Os PRs antigos fechados sem merge não contam como integrados. Correções úteis de #488/#497 foram adaptadas ao branch ativo; a cadeia de branding raster/ícones dos PRs #490–#493 ainda requer recuperação segura do binário e validação de packaging.
+- Não apagar branches históricas com conteúdo exclusivo até inventário e recuperação; apenas uma branch de desenvolvimento e um PR devem permanecer ativos.
+- PAPER/read-only permanece obrigatório; não há execução REAL autorizada por esta consolidação.
+
+
+## Estado operacional atualizado — 2026-10-27 13:30 UTC
+
+- PR único aberto: #501 — https://github.com/AndreVazao/VazaoSovereignTrader/pull/501; branch única ativa `work/trader-consolidation-2026-10-27`, HEAD observado `6e4fc7b4f94887fc27d2eec49a66cb099527c167`.
+- #501 não deve ser merged ainda: o Android Emulator UI Smoke #8 conseguiu compilar/instalar/abrir o APK, mas a app exibiu o ecrã de fallback por `TypeError`; o teste OCR corretamente falhou.
+- O script do smoke foi reforçado para recolher o traceback local `files/startup_error.log` como artefacto e falhar explicitamente se detetar o ecrã de erro. Runs no HEAD atual: Android UI Smoke #10, Windows EXE #820, Python tests #3119 estavam queued; Android #9 ainda estava em progresso na última consulta. Verificar os estados finais antes de qualquer merge.
+- Próxima sequência prioritária: ler traceback do artefacto, corrigir o TypeError de arranque real (não enfraquecer o smoke), obter CI verde, rever e mergear #501; depois recuperar branding #490–#493 numa única branch/PR e dar prioridade à primeira experiência visual executável do cockpit.
+- Uma branch ativa e um PR aberto; preservar branches históricas com trabalho não recuperado. PAPER/read-only, sem credenciais privadas nem ordens REAL.
+
+
+## Checkpoint 2026-10-29 — Android virtual-office smoke / PR #520
+
+- Active product PR #520 is OPEN/unmerged on branch `feat/virtual-office-runtime-ux-2026-10-29`.
+- Latest observed head `fee0ad70ff5ab932606333175986d015504520c0`; re-check before further changes.
+- Fixed stale test assertion from `orientation = all` to `orientation = portrait` because Buildozer rejected `all` and APK build failed. Exact-head Python tests #3260 passed.
+- At last check Android APK #105 and emulator smoke #62 and Windows EXE #961 were in progress; no current APK/screenshot artifact confirmed yet.
+- Rotation/layout remains unresolved; forced emulator screenshot dimensions are not proof of correct landscape rendering. Office is offline demo, not connected to runtime.
+- Next: recheck exact-head workflows; inspect/download current artifacts and screenshots; fix visual/test failures; keep PR unmerged. No physical device/ADB/Tailscale test, no real trading/capital action.
+
+
+## Atualização de continuidade — 2026-10-29 (depois do handoff)
+
+- Criado no produto `docs/ANDROID_VIRTUAL_OFFICE_VALIDATION_HANDOFF_2026-10-29.md` no commit `d8f9d34c69cb23e69ad1de211906caa3a9bf2f46`, branch `feat/virtual-office-runtime-ux-2026-10-29`, PR #520.
+- HEAD confirmado da PR após o documento: `d8f9d34c69cb23e69ad1de211906caa3a9bf2f46`; PR permanece OPEN/unmerged.
+- CI do HEAD do documento: Android APK #107 / ID `40963242654` pending; Android Emulator UI Smoke #64 / ID `40963242834` pending; Python tests #3262 / ID `40963242685` in_progress; Windows EXE #963 / ID `40963242833` in_progress.
+- Os resultados anteriores de Python/Windows para o HEAD anterior não substituem os checks do novo HEAD. Reconsultar os quatro workflows associados ao HEAD exato.
+- O handoff documenta a correção do teste obsoleto, a limitação Buildozer (`orientation = portrait`), o estado offline do escritório e a sequência de inspeção dos artefactos.
+- Não há APK/novas capturas confirmados para o HEAD atual nesta atualização. Não reutilizar capturas de runs anteriores como prova.
+- Próximo: monitorizar CI exato; corrigir falhas por logs; inspecionar imagens/artefactos do run de smoke; confirmar o escritório real em portrait/landscape/tablet; manter uma única PR/branch ativa e não mergear até checks verdes e inspeção visual.
+- Sem validação física no telefone, ADB local, rede doméstica ou Tailscale; sem ligação real ao backend, ordens REAL ou movimentos de capital.
+
+
+
+## Atualização de continuidade — 2026-10-30 (arquitetura modular + benchmark Obscura)
+
+- PR #521 foi merged; PR #519 fechada sem merge; PR #522 é a única PR de produto aberta neste bloco: https://github.com/AndreVazao/VazaoSovereignTrader/pull/522. Branch `fix/android-office-layout-2026-10-30`. HEAD confirmado ao atualizar esta memória: `f3713e2029a880925a233d318099434328a20980`.
+- Nova documentação de produto: `docs/MODULAR_RUNTIME_AND_REMOTE_OFFICE_ARCHITECTURE.md`. PC antigo continua a primeira plataforma; brain-first/headless, modular, migração por perfis; UI/cockpit/browser/renderer não podem bloquear o core. Renderer dedicado/streaming é futuro opcional, não requisito atual.
+- Windows/Linux continuam suportados. Linux Server LTS é preferência para futuro nó headless compatível, sem migração obrigatória nem alegações de velocidade sem medições.
+- Obscura cloud workflow: run #7 ID `41117040323` no SHA `ac11fe96f0c67d6a8926ed1787322356fbb96551`, smoke PASS para Obscura 0.2.5 e Chrome headless. Artefacto `obscura-chromium-cloud-evidence`, ID `13005848220`. 7 execuções por motor: Obscura mediana 23,65 ms (19,52–26,79); Chrome headless 728,61 ms (691,79–741,52). A medição inclui iniciar um processo novo em cada tentativa e usa fixture local sintética; provavelmente mede sobretudo custo de arranque de Chrome CLI. Não prova superioridade sobre Chromium persistente nem páginas de exchanges. Obscura continua experimental, sem failover automático de produção.
+- Android: o teste contratual obsoleto foi corrigido; depois foi encontrada sintaxe inválida (keyword `size` repetida) e corrigida. Buildozer rejeita `orientation = all`; config atual usa `portrait, landscape, portrait-reverse, landscape-reverse`. Runs APK #131 / ID `41117122560` e smoke #88 / ID `41117122529` falharam na validação de `all`; runs #133 / ID `41117213922` e smoke #90 / ID `41117213955` estavam em execução ao registar este checkpoint. Reconsultar o estado; não há ainda prova de APK/capturas atuais válidas.
+- Não mergear PR #522 até checks verdes e inspeção das capturas atuais. Teste físico Android/ADB e PC continuam NOT RUN/BLOCKED. PAPER/read-only, sem ordens reais ou movimentos de fundos.
+
+
+## Atualização 2026-10-30 — primeiro incremento do doctor
+
+- Adicionado na branch da PR #522 o protótipo `PC_ENGINE/tools/doctor.py` e `tests/test_runtime_doctor.py`. É invocável como `python -m PC_ENGINE.tools.doctor --json`; ainda não existe alias/entrypoint instalado `vst doctor`. O diagnóstico não cria diretórios, não inicia serviços, não faz pedidos de rede e não imprime conteúdo/secrets de configuração.
+- Commit do código/testes: `ec0de38c3f0cb637eae9d67b401fbe141cfedc92`; documentação de arquitetura foi atualizada depois. PR #522 permanece a única PR de produto aberta; HEAD ao checkpoint atual: `a01bfca0ff35f093a15a6b33d6e3b8363d8a169b`.
+- Runs Android APK #137 / ID `41117638456` e Android Emulator UI Smoke #94 / ID `41117638350` estavam em execução; ambos já passaram nos testes de contrato e compilação de fontes Python, Buildozer ainda em progresso. Obscura cloud run #14 / ID `41117638379` concluído com sucesso. Verificar resultados finais e artefactos antes de merge.
+- Benchmark Obscura preliminar: run #7 ID `41117040323`, 7/7 para ambos, mediana 23,65 ms Obscura vs 728,61 ms Chrome headless. Inclui processo novo por repetição e fixture local; não provar superioridade sobre browser persistente/exchanges.
+
+
+## Atualização CI — 2026-10-30 19:46 UTC
+
+- HEAD da PR #522: `a01bfca0ff35f093a15a6b33d6e3b8363d8a169b`. Checks externos Vercel e Snyk: SUCCESS.
+- Python tests run #3277 / ID `41117660665`: SUCCESS no commit de código/testes `ec0de38c3f0cb637eae9d67b401fbe141cfedc92` (mesmo código de runtime/doctor; commits posteriores só documentação).
+- Windows EXE run #978 / ID `41117659957`: ainda IN_PROGRESS.
+- Android APK run #138 / ID `41117660484`: ainda IN_PROGRESS, passo Buildozer; testes contratuais e compileall PASS.
+- Android Emulator UI Smoke run #95 / ID `41117660199`: ainda IN_PROGRESS, build de APK x86_64; testes contratuais e compileall PASS.
+- Obscura cloud run #15 / ID `41117660266`: SUCCESS. Medianas nesta repetição: Obscura 18,05 ms; Chrome headless 666,67 ms, 7/7 cada, mesma limitação de cold process + fixture sintética.
+- Não fazer novos commits no produto enquanto os builds Android estiverem a decorrer, para evitar cancelamentos. Não fazer merge até APK/emulador, artefactos visuais e checks relevantes estarem concluídos e inspecionados.
+
+
+## Checkpoint 2026-10-30 — Diorama / escritório virtual
+- PR VST ativa verificada nesta sessão: #522 (`fix/android-office-layout-2026-10-30`), aberta e não mergeada antes das atualizações documentais.
+- Adicionado em VST `docs/DIORAMA_PIXEL_ART_OFFICE_EVALUATION_2026-10-30.md`: análise do `sloemo01/diorama`, decisão de candidato para protótipo isolado e critérios de aprovação.
+- Decisão: não integrar agora nem substituir Kivy; terminar validação visual do APK corrente primeiro. Se avançar, testar uma sala + três avatares em Three.js, capturas portrait/landscape/tablet, zoom, estabilidade, arranque e memória.
+- Estado honesto: análise documental apenas; sem instalação, compilação, benchmark ou integração de Diorama. Licença MIT indicada no repo não cobre automaticamente assets de terceiros.
+- Não fazer merge até CI no HEAD atualizado e screenshots/APK serem inspecionados. PAPER/read-only e isolamento do cérebro mantidos.
+
+
+## Checkpoint 2026-10-30 — workflow VM Diorama
+- Criado `.github/workflows/diorama-office-prototype.yml` na branch da PR VST #522. Executa em Ubuntu VM: clona e verifica `sloemo01/diorama`, instala Three.js/Playwright, renderiza um protótipo isolado de escritório e tenta gerar screenshots 390×844, 844×390 e 1180×820 + `report.json` como artefacto.
+- O repositório Diorama é um playbook/kit, não uma app pronta; o protótipo é uma prova visual nossa inspirada no estilo e não a execução de uma cena oficial. Não integra Kivy, não altera backend e não usa credenciais/exchanges.
+- O workflow foi versionado, mas ainda não há evidência de execução bem-sucedida nem screenshots disponíveis neste checkpoint. Verificar Actions e inspecionar o artefacto antes de tirar conclusões.
+
+
+## Checkpoint 2026-10-30 — primeira execução VM e correção visual
+- Workflow VM Diorama run #6 (`41131895430`) concluiu success e publicou `vst-diorama-office-vm-screenshots`; inspeção direta dos PNGs encontrou corte de cena/rótulos no portrait, apesar do teste técnico ter passado. A conclusão importante: CI precisa de inspeção visual, não apenas canvas/erros JS.
+- Ajustada a câmara para enquadrar a largura total em viewports estreitos. Nova execução #7 (`41132052504`, commit `a350679d1dcf3371f0167756bc926d5b97d47a16`) estava em curso no momento deste registo. Não afirmar que a correção visual passou até inspecionar o novo artefacto.
+
+
+## Checkpoint 2026-10-30 — workflow VM com screenshots inspecionados
+- Workflow `.github/workflows/diorama-office-prototype.yml` executado em Ubuntu VM; run #8 (`41132230066`) sucesso, artefacto `vst-diorama-office-vm-screenshots` (retém 14 dias). Clonou playbook Diorama commit `077f604e8d21fc734f87a0110b32f0cdbef0cae9` e gerou screenshots com Three.js/Playwright/Chromium+SwiftShader.
+- Capturas: 390×844 portrait, 844×390 landscape, 1180×820 tablet. JSON PASS em todas, sem erros JS. Inspeção visual revelou e corrigiu enquadramento e HUD sobre rótulos; versão final mantém a sala e labels visíveis. Screenshots também guardados como ficheiros de saída da sessão.
+- Isto é um protótipo isolado inspirado no estilo Diorama, não a app oficial nem integração VST. Não prova desempenho Android nem superioridade à UI atual. Não foi feito teste em dispositivo físico.
+
+## Checkpoint 2026-10-31 — direção visual e capability check
+- O utilizador confirmou que gostou do protótipo pixelado/isométrico gerado pelo workflow VM; passa a ser a referência visual inicial. Preferência: visão geral do edifício e seleção de uma sala para zoom/entrada; não é necessário mostrar todos os detalhes de uma vez.
+- Modos previstos: chat simples, escritório pixelado, visual melhorado/alta resolução, 3D avançado e seleção automática, sempre condicionados ao suporte do aparelho. São requisitos, não afirmar que todos já estão implementados.
+- O instalador deverá avaliar OS/arquitetura, CPU, RAM, disco e suporte real do renderer antes de instalar dependências opcionais. Sem GPU/3D compatível, instalar runtime base/headless + chat e módulos escolhidos; não instalar dependências 3D desnecessárias. Falha gráfica nunca pode parar o cérebro.
+- PR #522 permanece aberta, branch fix/android-office-layout-2026-10-30, head documental 079b3791a751f9ea7b5f52d0bd790cb32676f063. O commit anterior 93370f7dfc35d6ae2f9ba7085fa23032c173d09f passou Android APK #152, Android Emulator UI Smoke #109, Python tests #3291, Windows EXE #992, Obscura cloud smoke #29 e Diorama VM #11. Artefactos APK/emulator e VM screenshots existem. Os checks do commit documental novo ainda precisam de confirmação; não fazer merge até validar head final.
+- Testes foram em VM/emulador; não foi feito teste físico no telemóvel/PC. O protótipo Diorama é isolado, não substitui a app Android e não foi integrado.
+- PC_ENGINE/tools/doctor.py é diagnóstico read-only de base; ainda não deteta GPU/WebGL nem é instalador adaptativo. Próximo: inspecionar screenshots/artefactos do APK atual, depois implementar capability checks por adaptador e testes; manter o cérebro headless e PAPER/read-only.
+
+## Checkpoint 2026-10-31 — capability probe em implementação
+- Na PR #522, branch fix/android-office-layout-2026-10-30, adicionado a PC_ENGINE/tools/doctor.py um probe opcional via --probe-renderer que tenta verificar WebGL/WebGL2 usando Playwright Chromium já instalado localmente; não descarrega browsers nem navega para URLs externas. Quando indisponível/inconclusivo, perfil permanece conservador e recomenda chat/pixel. As recomendações enhanced/3D são heurísticas, não benchmark nem instalador adaptativo completo.
+- tests/test_runtime_doctor.py recebeu testes para modos leves sempre disponíveis, renderer por software, renderer desconhecido e WebGL2 com renderer não classificado como software.
+- Commits: código doctor 9e7a7f380b83e1fef5c05e3541c79a9c0d68376f; testes baa777289ff9550c0d8eae2ba365c842a9fbd365; documentação 3f08a4728b9bed883416ef2905297656adbd18e2.
+- CI para HEAD 3f08a472... começou: Python tests # (run 41179518639) in progress; Android APK 41179518640 in progress; Windows EXE 41179518653 in progress; Android Emulator 41179518792 pending; Diorama VM 41179518858 pending; Obscura 41179518618 in progress. Não afirmar que testes passaram até os runs terminarem.
+- PR #522 permanece aberta, não integrada. Não houve teste físico em Android nem PC local. Não instalar/integrar Diorama; manter core headless, PAPER/read-only e fallback chat/pixel.
+
+## Atualização 2026-10-31 — planeador de componentes
+- Adicionado PC_ENGINE/tools/component_plan.py e tests/test_component_plan.py na PR #522. O planeador é puro/read-only: recebe o relatório do doctor e escolhe componentes; chat inclui só brain_headless + chat_cockpit; pixel acrescenta office_pixel; enhanced/3D apenas quando o relatório os recomenda explicitamente. Modo desconhecido/unsupported cai para pixel; relatório/schema inválido é rejeitado. Não instala pacotes nem faz rede.
+- Commits do incremento: component planner c41c7d9ac1dec381f1c4dcf900feab8eafc75990; testes e74e755a458a8ce70e162a8e4270367928f5de07; docs c46286b58dd9b9fcd6c608abe2e14b6c63d0482d.
+- HEAD atual PR #522: c46286b58dd9b9fcd6c608abe2e14b6c63d0482d. CI deste HEAD: Python tests #41179609045 pending, Android Emulator #41179609014 queued, Windows EXE #41179609038 pending, Android APK #41179609042 in progress, Obscura #41179609029 in progress, Diorama VM #41179609037 pending. Não assumir PASS ainda; não fazer merge.
+
+## Atualização 2026-10-31 — auditoria do instalador
+- Auditado installer/VazaoSovereignTrader.iss: atualmente empacota build/ms-playwright para o worker browser/pesquisa e agenda engine + coletor de mercado no login. Playwright é dependência do browser worker, não dependência 3D do escritório; não remover sem mapear consumidores.
+- O planeador PC_ENGINE/tools/component_plan.py ainda não está ligado ao Inno Setup; não existem componentes office enhanced/3D separadamente empacotados que possam ser omitidos com segurança. Integração adiada até existirem componentes e testes do ciclo install/uninstall.
+- HEAD PR #522: dd1e8eca32ba3b39468240a3c997a343da8d999b. Python tests passaram no code-equivalent anterior c46286b58dd9b9fcd6c608abe2e14b6c63d0482d (run 41179609045); Obscura e Diorama VM também passaram nesse head. Nova validação exata em execução: Python 41179691650, APK 41179691641, Windows 41179691628, Emulator 41179691733, Obscura 41179691810, Diorama VM 41179691694. PR aberta/não integrada; sem teste físico.
+
+## Histórico — política final de ativação local (2026-10-09)
+
+- O supervisor e o provider Ollama estão implementados na branch local do Trader (`d7d6a05`, `97048dd`, `60d6aa1`), mas a IA local fica **desativada por defeito** para respeitar a ordem de não arrancar serviços até ativação explícita. Definir `VST_LOCAL_CONTEXT_AI=auto` opta pelo arranque sob pedido; `off` ou variável ausente mantém o serviço inativo.
+- Nenhum smoke test com inferência real foi executado, precisamente para não consumir RAM/CPU sem ordem explícita. Testes com mocks/fallback passaram.
+- A verificação read-only do Vercel encontrou API routes ativas (health 200, GET endpoint 405, POST anónimo 401), mas environment variables vazias e nenhum projeto Supabase ativo para shared-learning. Não provisionar backend nem alterar Vercel sem confirmar plano/custos e manter política zero-pagamento.
