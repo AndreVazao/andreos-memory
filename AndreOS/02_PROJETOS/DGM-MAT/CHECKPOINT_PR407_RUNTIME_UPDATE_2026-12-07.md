@@ -43,8 +43,8 @@ No HEAD anterior `182c7451`:
 - Windows Executable Build #729 — estava em execução na última consulta; não considerar resultado final.
 
 No HEAD atual `d589c667`:
-- Focused PR Validation #1079 — os dois jobs (regressões afetadas e digest gate) concluídos com sucesso na última consulta; o workflow estava em finalização.
-- Windows Executable Build #730 — em execução, fase de instalação de dependências na última consulta.
+- Focused PR Validation #1079 — workflow SUCCESS; regressões afetadas e digest gate passaram.
+- Windows Executable Build #730 — em execução, job build (3.12) na fase Build Executable na última consulta.
 - Não existe ainda artefacto novo confirmado para o HEAD atual.
 - CI verde no HEAD anterior não substitui CI no HEAD atual.
 
