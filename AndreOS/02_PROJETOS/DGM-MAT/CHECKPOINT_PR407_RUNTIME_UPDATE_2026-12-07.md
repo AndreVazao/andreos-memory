@@ -156,3 +156,12 @@ PC-Vazao-Anjos continua offline; não foi possível fazer chamadas locais. Não 
 6. Manter uma única PR funcional; sem alterações a main, permissões ou dados locais.
 
 **Classificação:** VERIFICAÇÃO INCOMPLETA. CI no SHA anterior `3407883` passou 2/2; HEAD atual `5c11c06` ainda aguarda CI. Operacionalidade local não comprovada.
+
+
+### Atualização de CI — 8 dezembro, 06:28 UTC
+
+Após o registo anterior, a Focused PR Validation #1081 concluiu com **SUCCESS** no HEAD `5c11c066b3a2a9f85278c7b6f769713f2a5e9322` (run `48002322986`). O digest gate e as regressões afetadas passaram.
+
+Windows Executable Build #732 (run `48002322690`) continua **IN PROGRESS** no job Build Executable. Não há ainda artefacto confirmado para `5c11c06`; o artefacto #731 continua associado apenas ao SHA anterior `3407883`.
+
+A descrição da PR #407 foi novamente atualizada com este estado exato. PR permanece Draft, aberta e sem merge. Não criar novo commit funcional enquanto o build atual não terminar; não declarar 2/2 até sucesso do Windows #732.
