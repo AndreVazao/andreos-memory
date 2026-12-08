@@ -86,3 +86,73 @@ Foi acrescentado aditamento com os findings, correções, HEAD d589c667 e estado
 - Não declarar operacionalidade a partir de código/CI/build.
 - Preservar dados, histórico, Vault, credenciais, worktrees e memória.
 - Evidência acima de suposições; PC offline significa estado local não verificado.
+
+
+---
+
+## Aditamento de continuidade — 8 dezembro 2026
+
+### Estado reconsultado no GitHub
+
+- `main` mantém-se em `db7727d40dca5b48bc9a360826cbea32021b29d2`.
+- PR #407 continua a ser a única PR funcional observada: aberta, Draft, não merged.
+- Branch funcional: `feat/post-update-runtime-start-2026-12-02`.
+- Após a sincronização do relatório e atualização da descrição da PR, HEAD atual: `5c11c066b3a2a9f85278c7b6f769713f2a5e9322`.
+- PR: 23 commits, 7 ficheiros alterados, base main sem divergência observada no snapshot atual.
+- O código funcional foi validado em `d589c6678d2be203f76fa7ac2cee419768ea7001`; commits seguintes são de documentação/supervisão. Não confundir o SHA funcional validado com o HEAD documental atual.
+
+### CI por SHA
+
+No commit documental `3407883afb66e355d7186c7168e780447e7f0400`:
+- Focused PR Validation #1080 — SUCCESS, run `47976890963`.
+- Windows Executable Build #731 — SUCCESS, run `47976890816`.
+
+Artefacto publicado para o mesmo SHA:
+- `DGM-MAT-Windows-3.12-528e049`
+- Artifact ID `16130527194`
+- 115528894 bytes
+- Digest Actions `sha256:fd28cbeac162948d1268842a9241088fc7c145ae7e350a4c22f171483ac6d6f1`
+- Criado 2026-12-08 03:16:19 UTC; expira 2027-03-08 03:11:53 UTC.
+- Não descarregado nem verificado localmente; não instalado.
+
+Depois da correção documental, foi criado HEAD `5c11c066b3a2a9f85278c7b6f769713f2a5e9322`. Os workflows correspondentes estão:
+- Focused PR Validation #1081 — IN PROGRESS na última consulta; digest gate SUCCESS e job de regressões em instalação de dependências.
+- Windows Executable Build #732 — IN PROGRESS na última consulta; job Python 3.12 em instalação de dependências.
+- Não declarar 2/2 até conclusão no SHA exato `5c11c06`.
+
+### Relatório e PR
+
+- Relatório 8/12: `reports/DAILY_SUPERVISION_2026-12-08.md`, corrigido com aditamento de revalidação e artefacto.
+- Commit que sincronizou o relatório: `5c11c066b3a2a9f85278c7b6f769713f2a5e9322`.
+- Descrição da PR #407 atualizada para separar SHA funcional, resultados CI de `3407883`, artefacto correspondente e validação pendente do HEAD `5c11c06`.
+- PR continua Draft e sem merge.
+
+### CodeRabbit / revisão independente
+
+A submissão CodeRabbit existente continua ancorada em `b0eff03526b9347f31e5f911f77fba6b520ee44e`, não no HEAD atual. Quatro threads antigas permanecem sem resolução formal: três outdated e uma não outdated. O código atual foi relido e os quatro fixes históricos estão presentes, mas não existe revisão independente pós-fix confirmada. A submissão anterior indicava zero revisões incluídas restantes nessa janela.
+
+### Branches
+
+A pesquisa paginada foi continuada usando o cursor devolvido na primeira página; a segunda página não devolveu branches adicionais. O inventário visível consultado continua a conter cinco branches:
+- `main`
+- `feat/post-update-runtime-start-2026-12-02`
+- `reports/daily-supervision-2026-12-03`
+- `reports/daily-supervision-2026-12-04`
+- `reports/daily-supervision-2026-12-07`
+
+Nenhuma branch foi apagada ou recriada. A discrepância histórica de 69 refs permanece sem explicação.
+
+### PC e aceitação
+
+PC-Vazao-Anjos continua offline; não foi possível fazer chamadas locais. Não foram executados comandos Desktop Commander, instalação, download/hash independente, backup, rollback, missão read-only, captura multi-IA, provider/agente ou comunicação DGM-HUB.
+
+### Próximos passos
+
+1. Aguardar e confirmar Focused #1081 e Windows #732 no SHA exato `5c11c06`.
+2. Consultar artefacto correspondente ao HEAD atual apenas se build passar.
+3. Obter revisão independente pós-fix quando quota/serviço permitir; manter comentários antigos sem resolução até revisão real.
+4. Manter PR #407 Draft; não fazer merge.
+5. Quando PC regressar, executar inspeção read-only antes de qualquer alteração e validar instalação, readiness, worker, backup/rollback e missão read-only.
+6. Manter uma única PR funcional; sem alterações a main, permissões ou dados locais.
+
+**Classificação:** VERIFICAÇÃO INCOMPLETA. CI no SHA anterior `3407883` passou 2/2; HEAD atual `5c11c06` ainda aguarda CI. Operacionalidade local não comprovada.
