@@ -165,3 +165,79 @@ Após o registo anterior, a Focused PR Validation #1081 concluiu com **SUCCESS**
 Windows Executable Build #732 (run `48002322690`) continua **IN PROGRESS** no job Build Executable. Não há ainda artefacto confirmado para `5c11c06`; o artefacto #731 continua associado apenas ao SHA anterior `3407883`.
 
 A descrição da PR #407 foi novamente atualizada com este estado exato. PR permanece Draft, aberta e sem merge. Não criar novo commit funcional enquanto o build atual não terminar; não declarar 2/2 até sucesso do Windows #732.
+
+
+---
+
+## Aditamento de continuidade — supervisão 10 dezembro 2026
+
+### PR #407 / repositório
+- Repositório: `AndreVazao/DGM-MAT`.
+- Main observada: `db7727d40dca5b48bc9a360826cbea32021b29d2`.
+- PR #407: aberta, Draft, mergeable reportado, não merged.
+- Branch: `feat/post-update-runtime-start-2026-12-02`.
+- HEAD: `5c11c066b3a2a9f85278c7b6f769713f2a5e9322`.
+- 23 commits, 7 ficheiros alterados no diff atual consultado.
+- Única PR aberta encontrada no inventário fornecido pelo utilizador; a PR #407 continua a única PR funcional acompanhada.
+- Descrição da PR atualizada em 10/12 para refletir CI, artefacto, review pendente e estado operacional.
+
+### CI confirmado no SHA exato
+- Focused PR Validation #1081 — SUCCESS, run `48002322986`.
+  - Windows installer digest gate — SUCCESS.
+  - Compile and affected regressions — SUCCESS.
+- Windows Executable Build #732 — SUCCESS, run `48002322690`.
+- Os dois workflows apontam ao SHA exato `5c11c066b3a2a9f85278c7b6f769713f2a5e9322`.
+- Total de jobs relevantes: dois no workflow focado e um job build Windows; os três concluíram com sucesso.
+- Links:
+  - https://github.com/AndreVazao/DGM-MAT/actions/runs/48002322986
+  - https://github.com/AndreVazao/DGM-MAT/actions/runs/48002322690
+
+### Artefacto oficial Actions
+- Nome: `DGM-MAT-Windows-3.12-d27bfd7`.
+- Artifact ID: `16141248319`.
+- Tamanho: 115527475 bytes.
+- Digest publicado: `sha256:eb143a8776ec6ac0a185724cc047154ddf7224187c5a471f3cf70e737738ce68`.
+- Criado: 2026-12-08 06:30:20 UTC.
+- Expira: 2027-03-08 06:27:02 UTC.
+- Registo do artefacto associa explicitamente o SHA `5c11c066b3a2a9f85278c7b6f769713f2a5e9322`.
+- Digest é declaração do GitHub Actions; sem download e hash local independente, sem instalação.
+
+### Revisão independente
+- Única review CodeRabbit consultada: 2026-12-06 10:55:17 UTC, commit `b0eff03526b9347f31e5f911f77fba6b520ee44e`.
+- Quatro threads: uma em `Install-DGM-MAT-Update.bat` não outdated; outra no mesmo ficheiro outdated; duas em `scripts/install_windows_update.ps1` outdated.
+- Todas continuam sem resolução formal na interface; não existe review pós-fix independente confirmada.
+- Findings históricos foram corrigidos nos commits posteriores e cobertos por regressões focadas; não marcar threads resolvidas apenas por inferência.
+- Quota CodeRabbit anterior indicava zero reviews incluídas restantes nessa janela; não presumir disponibilidade.
+
+### Diff revisto nesta ronda
+Os sete ficheiros no diff: BAT, guia Windows, relatório 06/12, relatório 08/12, wrapper PowerShell, atualizador PowerShell e teste de digest/regressões. A leitura do patch confirma os mecanismos documentados: digest independente antes da mutação, shutdown gracioso, backup/manifesto pré-arranque, procura de Python com psutil, arranque full e readiness do service manager, código de saída 3, fallback de cockpit e testes. Esta leitura não equivale a execução PowerShell no Windows real nem a revisão independente.
+
+### Branches e relatórios
+Pesquisa paginada atual devolveu sete branches, sem resultados adicionais na página seguinte:
+- `main`
+- `feat/post-update-runtime-start-2026-12-02`
+- `reports/daily-supervision-2026-12-03`
+- `reports/daily-supervision-2026-12-04`
+- `reports/daily-supervision-2026-12-07`
+- `reports/daily-supervision-2026-12-09`
+- `reports/daily-supervision-2026-12-10`
+
+Relatório 10/12: `reports/DAILY_SUPERVISION_2026-12-10.md`, branch `reports/daily-supervision-2026-12-10`, commit `a982f0108f986dbf05de2bc1f667269d1f69c485` (conforme fornecido pelo utilizador; o ficheiro foi relido via GitHub e está publicado). Não criar PR funcional apenas para documentação.
+
+### Estado operacional e segurança
+- PC-Vazao-Anjos: offline, última ligação 557 horas segundo a supervisão de 10/12; Desktop Commander 0.2.52.
+- API 8181, processos, autenticação, worker/fila, scheduler, auto-help, SAFE/approval, automatic_mutations, repository intelligence, Vault, missão read-only: não verificados.
+- Providers ChatGPT/Grok/Gemini/Claude/DeepSeek/Qwen, Codex, Claude Code/FCC, agentes de pesquisa e DGM-HUB: não testados.
+- Nenhuma captura de conversas; nenhuma conversa declarada integral; sem mission_id.
+- Proteção de main: HTTP 403 na consulta relatada; configuração efetiva não confirmada.
+- Nenhuma alteração a main, permissões, secrets, branch protection, instalação local ou dados. Sem merge.
+
+### Próximos passos / decisão
+1. Manter PR #407 Draft e não fazer merge.
+2. Obter revisão independente pós-fix no HEAD atual quando disponível.
+3. Quando o PC regressar, fazer primeiro inspeção read-only e verificar conflito/atividade; depois download do artefacto, SHA-256 independente, backup, atualização autorizada, readiness, worker, rollback e missão read-only.
+4. Preservar Vault, credenciais, worktrees, histórico e memória.
+5. Retomar providers, captura paginada de conversas e DGM-HUB apenas com acesso real e sessões autorizadas.
+6. Manter uma única PR funcional aberta, alterações pequenas e validação no SHA exato.
+
+**Classificação de 10/12:** VERIFICAÇÃO INCOMPLETA. CI e artefacto Windows confirmados no SHA #407; revisão independente pós-fix e funcionamento local permanecem por provar.
