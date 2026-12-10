@@ -241,3 +241,11 @@ Relatório 10/12: `reports/DAILY_SUPERVISION_2026-12-10.md`, branch `reports/dai
 6. Manter uma única PR funcional aberta, alterações pequenas e validação no SHA exato.
 
 **Classificação de 10/12:** VERIFICAÇÃO INCOMPLETA. CI e artefacto Windows confirmados no SHA #407; revisão independente pós-fix e funcionamento local permanecem por provar.
+
+
+### Correção documental do relatório 10/12
+
+- A branch documental `reports/daily-supervision-2026-12-10` foi atualizada com um aditamento de revalidação no commit `0119f29d04cbb37d0047ac8fb640d24fb132a59e`.
+- O aditamento corrige a contagem inicial de seis para sete branches visíveis, após paginação concluída; inclui a branch de relatório 10/12.
+- Confirma novamente CI #1081 + #732 SUCCESS no SHA `5c11c066`, artefacto ID `16141248319`, review CodeRabbit antiga e PR #407 Draft.
+- Não houve alteração de código, merge ou alteração de segurança. A classificação mantém-se VERIFICAÇÃO INCOMPLETA.
