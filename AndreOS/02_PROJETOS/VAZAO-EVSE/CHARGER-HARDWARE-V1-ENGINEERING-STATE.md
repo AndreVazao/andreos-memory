@@ -779,3 +779,17 @@ CodeRabbit manual review completed for head edbb16c; no actionable comments gene
 - Project compare main → M1.51: 26 commits ahead, 0 behind, 14 changed files (index plus M1.39–M1.51). Report and index fetched back and verified. No PR opened because PR #41 is still open; no CI run and no merge.
 - No schematic/BOM/wiring release, no physical or firmware test, no mains energisation, no conformity/certification claim. Controller approval and AP-01 remain OPEN; SEC-1000 document custody/revision conflict remains unresolved.
 - Next: M1.52 reconcile the output-cell contract against FR/NFR traceability and build a variant-by-variant acceptance matrix for one/two/four-cell configurations and optional-module combinations. Keep review-only until evidence and independent engineering approval are available.
+
+
+## 2026-12-10 — M1.52 Variant-by-Variant Output Cell Acceptance Matrix
+
+- Product repository: `AndreVazao/VAZAO-EVSE-Platform`; main remains `3fa555990ba0bc3429bb2c9f1feebadd70409a2d` at this verification.
+- Revalidated M1.51 branch at `54deca875857ea172af2d47f262b75759c37efc9`, including the M1.51 document and index. Revalidated PR #41: OPEN, not merged, TestStation-only, head `68be1ba62471c29aa6a9d76e44b3e5bced84a9c8`. No changes were made to PR #41.
+- Created charger branch `work/charger-hardware-m1-52-variant-output-cell-acceptance-matrix` from M1.51 index commit `54deca875857ea172af2d47f262b75759c37efc9`.
+- Added `docs/03-engineering/CHARGER-HARDWARE-V1-M1-52-VARIANT-BY-VARIANT-OUTPUT-CELL-ACCEPTANCE-MATRIX.md`. Create commit `7512342019ecef6503db0720f6d3f6e82ed0d70b`; fetch-back blob `e967c59fab58629e531478dd042787c237b6aead`; 256 lines / 29,660 characters.
+- Updated `docs/00-index/CHARGER-HARDWARE-V1-INDEX.md`: active work branch set to M1.52 and M1.52 link inserted. Index commit `df69745d0618fa89ef5ec1c88e2960cc6bea4028`; fetch-back blob `2f48d77ce04fd5a1d367dd8f0c94f405df0d8eba`.
+- M1.52 reconciles M1.45 FR/NFR and proposed aliases, M1.44 feature allocations, M1.46 identity/inventory, M1.47 compatibility evidence/outcomes, M1.40 AUX/fault-containment obligations and M1.51 Output Cell ownership. It defines variant profiles and acceptance criteria for Private Wallbox 1, Managed Wallbox 1, Wallbox 2, Pedestal Single, Dual, Quad and MultiStation; mandatory-vs-optional combination rules; evidence dossier requirements; 15 proposed verification scenarios; 12 dependency gates.
+- All acceptance rows and dependency gates remain OPEN at creation; proposed verification scenarios are NOT RUN. M1.45 aliases remain proposed. No module combination, controller, protection, meter, auxiliary distribution, hardware or firmware is approved or selected. SEC-1000 c09/Version 09 source conflict and AP-01 remain OPEN. No ratings, pinouts, topology, thresholds, fallback current or wiring selections added.
+- Product compare main → M1.52: 28 commits ahead, 0 behind, 15 changed files (index plus M1.39–M1.52). Document and index fetched back and verified. PR #41 remains OPEN and unchanged; no charger PR opened, no CI run, no merge.
+- No schematic/PCB/BOM/wiring/CAD release, physical or firmware tests, mains energisation, conformity assessment or certification claimed.
+- Next: M1.53 should create a controlled evidence/decision register for controller document custody/revision reconciliation, AP-01 auxiliary budget inputs, and per-output protection/metering dependencies. Maintain one-PR-at-a-time; do not open a charger PR while #41 remains open.
