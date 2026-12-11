@@ -793,3 +793,18 @@ CodeRabbit manual review completed for head edbb16c; no actionable comments gene
 - Product compare main → M1.52: 28 commits ahead, 0 behind, 15 changed files (index plus M1.39–M1.52). Document and index fetched back and verified. PR #41 remains OPEN and unchanged; no charger PR opened, no CI run, no merge.
 - No schematic/PCB/BOM/wiring/CAD release, physical or firmware tests, mains energisation, conformity assessment or certification claimed.
 - Next: M1.53 should create a controlled evidence/decision register for controller document custody/revision reconciliation, AP-01 auxiliary budget inputs, and per-output protection/metering dependencies. Maintain one-PR-at-a-time; do not open a charger PR while #41 remains open.
+
+
+## 2026-12-11 — M1.53 Prioritized Evidence and Decision Register
+
+- Product repository: `AndreVazao/VAZAO-EVSE-Platform`; main revalidated at `3fa555990ba0bc3429bb2c9f1feebadd70409a2d`.
+- Revalidated M1.52 branch/head `df69745d0618fa89ef5ec1c88e2960cc6bea4028` and PR #41: OPEN, not merged, TestStation-only, head `68be1ba62471c29aa6a9d76e44b3e5bced84a9c8`. No changes made to PR #41.
+- Created branch `work/charger-hardware-m1-53-evidence-decision-register` from M1.52 head `df69745d0618fa89ef5ec1c88e2960cc6bea4028`.
+- Added `docs/03-engineering/CHARGER-HARDWARE-V1-M1-53-PRIORITIZED-EVIDENCE-AND-DECISION-REGISTER.md`. Create commit `4e48365eb04f1e869f62ba6e863b3e47587cedae`; fetch-back blob `6b133ab42aaf1f585494eaaaca6dd28e93932c42`; 297 lines / 26,294 characters.
+- M1.53 registers P0/P1 workstreams: SEC-1000 document custody/revision identity; controller supply/peripheral evidence; AP-01 and AUX-01…16 load evidence; per-output protection P-01…P-16; switching/feedback SW-01…SW-15 and proposed SW-T01…T08; metering use case/session attribution and target-market scope; shared-domain fault containment; supplier request authorization.
+- Records three SEC-1000 source identities/digests as manufacturer-published only, not locally verified. c09 and Version 09 remain CONFLICTED; binaries not acquired or locally hashed. Explicit stop conditions prohibit guessed URLs and blind retries. Phoenix, protection and meter supplier request templates are internal only; NOT SENT.
+- Defines AP-01 closure evidence, bounded interpretation of SEC-1000 catalog claims, per-output protection/switching decision records, metering evidence package, variant propagation rules, decision log and 10 proposed verification seeds (all NOT RUN).
+- Updated index: active work branch set to M1.53, M1.53 entry added, and literal escaped newline from the M1.52 index insertion corrected. Index update commit `c80af772393511436dcab505a6b001b4446715b0`; fetch-back verification pending at checkpoint creation.
+- No engineering gate closed. No controller, PSU, rail, fuse, conductor, contactor, RCD/RDC-DD/RCM, meter, sensor, connector or peripheral selected. No schematic/BOM/wiring/CAD release, physical test, energisation, conformity/certification claim or supplier contact.
+- One-open-PR policy preserved: PR #41 remains the only open PR and exclusively TestStation-scoped. No charger PR opened, no CI run and no merge.
+- Next: use an authorized source/binary acquisition path to close EV-01; then assess controller supply evidence and populate AP-01 from exact load sources. Keep protection and metering decisions separate and require independent engineering review.
