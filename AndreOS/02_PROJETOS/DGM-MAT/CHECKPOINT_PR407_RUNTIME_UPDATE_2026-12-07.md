@@ -292,3 +292,12 @@ Relatório 10/12: `reports/DAILY_SUPERVISION_2026-12-10.md`, branch `reports/dai
 5. Preservar Vault, credenciais, worktrees, histórico e memória. Uma única PR funcional aberta; sem merge ou alterações destrutivas sem evidência/autorização.
 
 **Classificação 11/12:** VERIFICAÇÃO INCOMPLETA. Proteção da main materialmente melhorada e confirmada, mas sem aprovação humana obrigatória; CI/artefacto #407 confirmados, sem revisão pós-fix nem validação operacional local.
+
+
+### Correção de estado da PR #408 — HEAD documental (11/12/2026)
+
+- Após acrescentar aditamentos ao relatório, HEAD atual da branch `reports/daily-supervision-2026-12-11`: `3f48abd02b18946f7fd8f32a8044b818f4f0d934`.
+- PR #408 permanece aberta, documental, um ficheiro, sem código funcional; base main `db7727d40dca5b48bc9a360826cbea32021b29d2`.
+- A consulta de check-runs no HEAD anterior `7ac3260` devolveu zero checks. A consulta anterior com CodeRabbit `skipped` correspondia ao SHA `ac3ee472`, já ultrapassado. Não declarar checks aprovados no HEAD atual.
+- Inventário de branches consultado diretamente: 8 refs, incluindo #408. Nenhuma branch apagada.
+- Não integrar #408 enquanto o estado dos checks obrigatórios do ruleset e mergeability não estiver confirmado.
