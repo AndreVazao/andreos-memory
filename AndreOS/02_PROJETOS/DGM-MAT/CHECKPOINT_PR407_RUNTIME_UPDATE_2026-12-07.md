@@ -249,3 +249,46 @@ Relatório 10/12: `reports/DAILY_SUPERVISION_2026-12-10.md`, branch `reports/dai
 - O aditamento corrige a contagem inicial de seis para sete branches visíveis, após paginação concluída; inclui a branch de relatório 10/12.
 - Confirma novamente CI #1081 + #732 SUCCESS no SHA `5c11c066`, artefacto ID `16141248319`, review CodeRabbit antiga e PR #407 Draft.
 - Não houve alteração de código, merge ou alteração de segurança. A classificação mantém-se VERIFICAÇÃO INCOMPLETA.
+
+
+---
+
+## Aditamento de continuidade — supervisão 11 dezembro 2026
+
+### Proteção da main — confirmação direta do ruleset
+- Ruleset `Protect main`, ID `29224483`, consultado diretamente em `GET /repos/AndreVazao/DGM-MAT/rulesets/29224483`.
+- Enforcement `active`, target `branch`, include `refs/heads/main`.
+- Regras: deletion, non_fast_forward, pull_request e required_status_checks.
+- Checks obrigatórios: `Windows installer digest gate`, `Compile and run only affected regressions`, `build (3.12)`.
+- `bypass_actors=[]`; `current_user_can_bypass=never`.
+- Limites verificados: `required_approving_review_count=0`, `required_review_thread_resolution=false`. A main não exige ainda aprovação independente nem resolução de threads.
+- Issue #402 permanece OPEN para decisão da política humana. Não foram alteradas regras, permissões ou bypass.
+- A leitura do ruleset foi bem-sucedida; endpoint clássico de proteção continua 403 à integração, sem inferir a configuração clássica.
+
+### PR #407 — revalidação 11/12
+- PR #407 permanece OPEN, Draft, não merged; base main `db7727d40dca5b48bc9a360826cbea32021b29d2`; HEAD `5c11c066b3a2a9f85278c7b6f769713f2a5e9322`.
+- Focused PR Validation #1081 SUCCESS e Windows Executable Build #732 SUCCESS no SHA exato.
+- Artefacto ID `16141248319`, `DGM-MAT-Windows-3.12-d27bfd7`, 115527475 bytes, digest Actions `sha256:eb143a8776ec6ac0a185724cc047154ddf7224187c5a471f3cf70e737738ce68`, expira 2027-03-08. Não descarregado, hash não verificado independentemente, não instalado.
+- Quatro threads CodeRabbit continuam sem resolução formal: uma não outdated e três outdated. A review existente está ancorada em SHA anterior; não há revisão independente pós-fix. Não marcar threads resolvidas por inferência.
+- A descrição da PR #407 foi atualizada com o estado do ruleset, PR documental #408 e bloqueios atuais. Continua Draft.
+- Leitura do código atual confirma o wrapper captura saída 3 do instalador, o instalador usa Write-Host para falha de runtime e devolve 3, e o BAT propaga 3 e apresenta instruções de recuperação. Isto é inspeção estática; a thread CodeRabbit não outdated sobre o código 3 continua por reavaliação formal.
+
+### PR documental #408
+- PR #408 aberta, não Draft, mergeable reportado; branch `reports/daily-supervision-2026-12-11`, HEAD `ac3ee47270af0e8aefdef40287c355bcc8397ac6`, base main `db7727d40dca5b48bc9a360826cbea32021b29d2`.
+- Um ficheiro, 93 adições, sem alterações funcionais.
+- Check-runs no SHA: apenas CodeRabbit com conclusão `skipped`; não existem workflows Focused/Windows associados nesta consulta. Não considerar os checks de código aprovados para esta PR documental; não fazer merge sem verificar a política/status esperados.
+- A PR #408 é documental e não cria uma segunda PR funcional.
+
+### Estado local / E2E
+- PC-Vazao-Anjos reportado Offline; nenhuma ligação ou comando local efetuado nesta ronda.
+- API 8181, autenticação, processos, runtime, fila/worker, scheduler, SAFE/approval, Vault, missão read-only, providers, captura de conversas e DGM-HUB continuam NÃO VERIFICADOS.
+- Não existe mission_id nesta ronda. Nenhum artefacto foi instalado ou testado no Windows real.
+
+### Decisões e próximos passos
+1. Manter #407 Draft; revisão independente pós-fix e validação Windows real continuam obrigatórias.
+2. Manter #402 aberta até o responsável decidir aprovação humana e resolução de threads; não modificar o ruleset automaticamente.
+3. Manter #406 aberta; discrepância histórica de refs não resolvida, sem apagar branches.
+4. Quando o PC regressar, inspeção read-only primeiro; validar estado, download e SHA-256 independente do artefacto, backup-first, instalação, readiness, worker, rollback e missão read-only.
+5. Preservar Vault, credenciais, worktrees, histórico e memória. Uma única PR funcional aberta; sem merge ou alterações destrutivas sem evidência/autorização.
+
+**Classificação 11/12:** VERIFICAÇÃO INCOMPLETA. Proteção da main materialmente melhorada e confirmada, mas sem aprovação humana obrigatória; CI/artefacto #407 confirmados, sem revisão pós-fix nem validação operacional local.
