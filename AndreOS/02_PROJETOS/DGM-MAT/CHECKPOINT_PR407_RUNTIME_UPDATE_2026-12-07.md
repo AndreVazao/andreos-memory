@@ -301,3 +301,36 @@ Relatório 10/12: `reports/DAILY_SUPERVISION_2026-12-10.md`, branch `reports/dai
 - A consulta de check-runs no HEAD anterior `7ac3260` devolveu zero checks. A consulta anterior com CodeRabbit `skipped` correspondia ao SHA `ac3ee472`, já ultrapassado. Não declarar checks aprovados no HEAD atual.
 - Inventário de branches consultado diretamente: 8 refs, incluindo #408. Nenhuma branch apagada.
 - Não integrar #408 enquanto o estado dos checks obrigatórios do ruleset e mergeability não estiver confirmado.
+
+
+---
+
+## Aditamento — supervisão DGM-MAT de 13 dezembro 2026
+
+### Estado GitHub revalidado
+- Main permanece `db7727d40dca5b48bc9a360826cbea32021b29d2`; nenhuma alteração à main.
+- PR #407: OPEN, Draft, não merged; head `5c11c066b3a2a9f85278c7b6f769713f2a5e9322`; 7 ficheiros; Focused PR Validation #1081 SUCCESS e Windows Executable Build #732 SUCCESS no SHA exato. Artefacto ID `16141248319`, digest Actions `eb143a8776ec6ac0a185724cc047154ddf7224187c5a471f3cf70e737738ce68`; não descarregado/hash independente/instalado.
+- Quatro threads CodeRabbit não resolvidas (1 não outdated, 3 outdated); única review continua COMMENTED de 6/12. Sem revisão independente pós-fix.
+- PR #408: OPEN, documental, branch `reports/daily-supervision-2026-12-11`, head `3f48abd02b18946f7fd8f32a8044b818f4f0d934`; sem código funcional; checks Focused/Windows não confirmados.
+- PR #409: OPEN, documental, branch `reports/daily-supervision-2026-12-13`, HEAD final `2cde92bea4b52dbe1a1737b490faa15752efe0c4`, um ficheiro/relatório; zero check-runs e zero workflow runs no HEAD final. Status externo Snyk success não é nenhum dos três contexts obrigatórios. Não integrar nem declarar checks verdes.
+- Inventário de branches paginado até ao fim: 9 branches: main, feat/post-update-runtime-start-2026-12-02, reports/daily-supervision-2026-12-03, 04, 07, 09, 10, 11 e 13. Nenhuma branch apagada. A discrepância histórica de 69 refs continua por explicar (#406).
+
+### Ruleset reconsultado
+- `Protect main`, ID `29224483`, enforcement active, alvo `refs/heads/main`.
+- Regras: deletion, non_fast_forward, pull_request, required_status_checks.
+- Required contexts: `Windows installer digest gate`, `Compile and run only affected regressions`, `build (3.12)`.
+- bypass actors vazio; `required_approving_review_count=0`; `required_review_thread_resolution=false`.
+- Issue #402 permanece OPEN. Nenhuma alteração a ruleset, permissões ou bypass.
+
+### PC e estado E2E
+- PC-Vazao-Anjos reportado Offline (629 horas no snapshot 13/12). Nenhuma chamada Desktop Commander nesta ronda.
+- API 8181, autenticação, processos/runtime, queue/worker, scheduler, auto-help, backup/rollback, missão read-only, Vault, providers, captura integral de conversas e DGM-HUB continuam NÃO VERIFICADOS.
+- Não existe mission_id. Nenhuma instalação ou atualização executada.
+
+### Relatório e decisões
+- Relatório 13/12: `reports/DAILY_SUPERVISION_2026-12-13.md`, branch `reports/daily-supervision-2026-12-13`, PR #409. Aditamentos incluíram paginação concluída, ruleset revalidado e correção do HEAD/checks após atualização do relatório.
+- HEAD final da PR #409 confirmado em `2cde92bea4b52dbe1a1737b490faa15752efe0c4`; PR body também atualizado com o estado final.
+- Manter #407 Draft; não fazer merge sem revisão independente pós-fix e aceitação Windows real. Não integrar #408/#409 sem verificar os contexts obrigatórios e política de revisão.
+- Manter uma única PR funcional; nenhuma alteração funcional nesta ronda. Preservar Vault, credenciais, worktrees, histórico e memória.
+
+**Classificação 13/12:** VERIFICAÇÃO INCOMPLETA. CI #407 verde no SHA correto; PRs documentais verificadas e atualizadas; PC offline e E2E por demonstrar.
