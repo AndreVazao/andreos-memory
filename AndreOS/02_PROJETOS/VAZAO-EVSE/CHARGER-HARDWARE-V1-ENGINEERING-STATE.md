@@ -826,3 +826,13 @@ CodeRabbit manual review completed for head edbb16c; no actionable comments gene
 - Index updated and fetched back: blob `2ff1fbcf7244ae8ebe0dbc444e66f012946e7471`; M1.51–M1.54 links are now unique, chronological, and no literal escaped newline remains. Active work branch points to stacked M1.53/M1.54 branch. Product family scope updated to Single/Dual/Quad.
 - M1.54 branch CI has NOT RUN: no push workflow run returned and no second PR opened because PR #45 is still the sole open PR. Do not report PR #45's CI as validating M1.54. No merge performed.
 - Next: André/Muse review PR #45 and decide integration; after that, rebase/advance the stacked M1.53/M1.54 branch to current main, run exact-head documentation CI via the single-PR workflow, and stop before merge. Continue evidence acquisition only through exact official source paths; no guessed SEC-1000 URLs or blind retries.
+
+
+## 2026-12-15 — M1.54 Calculation Notation Correction
+
+- Continued charger-only work on branch `work/charger-hardware-m1-53-54-auxiliary-budget-model`; PR #45 remains the only open PR, draft, and not merged.
+- Reviewed the published M1.54 workbook and found four calculation blocks using square-bracket delimiters that would render as ordinary Markdown text rather than display mathematics. Corrected the delimiters to valid Markdown math blocks and normalized notation for steady current, DC power, converter efficiency (`\\eta`) and time-dependent peak current (`\\sum`).
+- Update commit: `eef17ebe73e960b5858ce16943cebf7f2a9ce444`; M1.54 blob after update: `fedad12ed28adeab3b8cb9ff20d9a6bd763cfd7c`. Fetch-back comparison confirmed exact content equality.
+- Compare against recorded mainline `34d9725d1b83115ac3420ff58e3ba742644997d0`: branch now 38 ahead / 7 behind; still diverged because it is stacked on PR #45 and mainline has moved since its base. Do not open the next PR or rebase until PR #45 is reviewed/resolved.
+- No push-event workflow run was returned for the correction commit. No CI is claimed for M1.54. PR #45 review submissions and inline review threads were both empty at this check; PR #45 remains the sole open PR.
+- No merge, electrical calculation with real inputs, component selection, schematic/BOM change, physical test or safety approval. All M1.54 numerical inputs remain OPEN; proposed tests remain NOT RUN.
