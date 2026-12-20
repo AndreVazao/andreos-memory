@@ -836,3 +836,16 @@ CodeRabbit manual review completed for head edbb16c; no actionable comments gene
 - Compare against recorded mainline `34d9725d1b83115ac3420ff58e3ba742644997d0`: branch now 38 ahead / 7 behind; still diverged because it is stacked on PR #45 and mainline has moved since its base. Do not open the next PR or rebase until PR #45 is reviewed/resolved.
 - No push-event workflow run was returned for the correction commit. No CI is claimed for M1.54. PR #45 review submissions and inline review threads were both empty at this check; PR #45 remains the sole open PR.
 - No merge, electrical calculation with real inputs, component selection, schematic/BOM change, physical test or safety approval. All M1.54 numerical inputs remain OPEN; proposed tests remain NOT RUN.
+
+
+## 2026-12-20 — M1.55 Auxiliary Load Evidence Intake Register
+
+- Charger-only work continued on AndreVazao/VAZAO-EVSE-Platform. Mainline at start was 3d6b6c1b9b590992bb49faf65d4377cb4268649f (includes PR #46 merge commit ce57c8b31d6e4e4bbc4dab2b04682ebebb333165).
+- Created clean branch work/charger-hardware-m1-55-auxiliary-evidence-intake from that mainline SHA.
+- Added docs/03-engineering/CHARGER-HARDWARE-V1-M1-55-AUXILIARY-LOAD-EVIDENCE-INTAKE-AND-CLAIM-ASSESSMENT-REGISTER.md and index entry immediately after M1.54.
+- M1.55 defines source custody, evidence classes/states, claim-level evidence fields, SEC-1000 document identity conflicts, bounded catalog claim interpretation, AUX-01…AUX-16 evidence routing, stop conditions, intake workflow and documentary verification seeds VT-55-01…VT-55-08 (all NOT RUN).
+- M1.55 records official Phoenix Contact product-page leads only for EV-RCM-6DC-WAT 1309697 (AUX-05), ISKRA WM3M4C 1429603 (AUX-06), and STEP3-PS/1AC/12DC/2.5/PT 1170953 (auxiliary-source evidence lead). They are not selected or approved. No numerical electrical ratings/performance values are transcribed or accepted.
+- Product branch final HEAD: 1dcf8b4788f4bc6f480d76c350b48e3c43ce39d5; compare against main 3d6b6c1b9b590992bb49faf65d4377cb4268649f: 3 commits ahead, 0 behind. Changed files exactly: M1.55 document (+356) and index (+1). M1.55 fetch-back blob 75213b96b6c58ad83202cd675e56e3ca778b1c34; 357 lines. Index order M1.53 → M1.54 → M1.55 confirmed; target path exists.
+- Combined status and push workflow runs for final HEAD returned no statuses and no runs. No link-validation CI is claimed. No PR opened because PR #48 (TestStation-only) remains open in the repository; it was not touched. No charger PR created yet.
+- AP-01 and all M1.54 gates remain OPEN; M1.54 numerical inputs remain unpopulated/not calculated; SEC-1000 c09/Version 09 source identity conflict remains unresolved; binaries remain unacquired and publisher digests not locally verified. No supplier contacted, no tests run, no component selected, no ratings review, no schematic/PCB/BOM/firmware/isolation/safety design work, no energisation or certification.
+- Next: once PR #48 no longer blocks the one-open-PR policy, open a documentation-only Draft PR for M1.55 from the current mainline, run the exact-head documentation-link validation, and merge only after successful verification. Further technical evidence work requires controlled manufacturer documents; do not promote catalog leads to design inputs.
